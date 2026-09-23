@@ -2,11 +2,12 @@
 <!-- Welcome to my website - hello@vince.works -->
   <div id="vince_works">
     <Head>
-      <Title>hello@vince.works</Title>
+      <Title>vince.works — Work in progress</Title>
    </Head>
     <Loader/>
     <Header/>
     <NuxtPage />
+    <SiteFooter />
   </div>
 </template>
 
@@ -40,7 +41,7 @@ body{
 @font-face {
   font-family: "Lausanne 300";
   src: url("/assets/fonts/Lausanne-300.woff2") format("woff2");
-  font-weight: normal;
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }

@@ -1,7 +1,7 @@
 <template>
-  <header>
+  <header ref="headerElement" @keydown.esc="closeAll">
     <div id="vince_works-logo" @click="closeAll">
-      <NuxtLink to="/">
+      <NuxtLink to="/" aria-label="Back to home">
         <svg id="text-logo" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.026 57.214">
           <g id="logo">
             <g>
@@ -29,32 +29,35 @@
       </NuxtLink>
     </div>
 
-    <div @click="toggleMenu" class="menu-icon" id="vince_works-menu">
+    <button type="button" @click="toggleMenu" class="menu-icon header-control" id="vince_works-menu" aria-label="Menu" :aria-expanded="menuOpen">
       <transition name="fade" mode="out-in">
-        <img v-if="!menuOpen" key="burger" src="/images/svg/burger.svg" id="burger" />
-        <img v-else key="cross" src="/images/svg/cross.svg" id="cross" />
+        <img v-if="!menuOpen" key="burger" src="/images/svg/burger.svg" id="burger" alt="" />
+        <img v-else key="cross" src="/images/svg/cross.svg" id="cross" alt="" />
       </transition>
-    </div>
+    </button>
 
-    <div @click="toggleMail" id="vince_works-mail">
-      <img src="/images/svg/mail.svg" id="mail" />
-    </div>
+    <button type="button" @click="toggleMail" class="header-control" id="vince_works-mail" aria-label="Contact" :aria-expanded="mailOpen">
+      <img src="/images/svg/mail.svg" id="mail" alt="" />
+    </button>
 
     <div v-if="menuOpen" class="overlay-menu" @click="closeAll">
-      <NuxtLink to="/projects">Projects</NuxtLink>
+      <NuxtLink to="/?view=projects">Projects</NuxtLink>
     </div>
     <div v-if="menuOpen" class="overlay-menu overlay-menu--lower" @click="closeAll">
-      <NuxtLink to="/about">About</NuxtLink>
+      <NuxtLink to="/?view=about">About</NuxtLink>
     </div>
 
     <div v-if="mailOpen" class="overlay-menu" @click="closeAll">
-      <span>hello@vince.works</span>
+      <a href="mailto:hello@vince.works">hello@vince.works ↗</a>
     </div>
   </header>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
+
+const route = useRoute();
+const headerElement = ref(null);
 
 const menuOpen = ref(false);
 const mailOpen = ref(false);
@@ -73,9 +76,40 @@ const closeAll = () => {
   mailOpen.value = false;
   menuOpen.value = false;
 };
+
+watch(() => route.fullPath, closeAll);
+
+const closeOutside = (event) => {
+  if (event.target instanceof Node && !headerElement.value?.contains(event.target)) {
+    closeAll();
+  }
+};
+
+onMounted(() => {
+  document.addEventListener('pointerdown', closeOutside, true);
+  document.addEventListener('focusin', closeOutside);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', closeOutside, true);
+  document.removeEventListener('focusin', closeOutside);
+});
 </script>
 
 <style lang="scss">
+.header-control {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+header :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.15s;

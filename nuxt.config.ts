@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
+      htmlAttrs: { lang: 'en' },
       title: 'vince.works',
       meta: [
         { name: 'description', content: 'The creative playground of a former web developer and project manager who never stopped designing.' }, // TODO: ajouter la description du site

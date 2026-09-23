@@ -1,5 +1,5 @@
 <template>
-    <div ref="loader" class="loader">
+    <div ref="loader" class="loader" aria-hidden="true">
       <div ref="block" class="block">
         <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.026 57.214">
           <g id="logo">
@@ -26,29 +26,22 @@
   </template>
 
   <script setup>
-  import { onMounted, ref } from 'vue';
+  import { onMounted, onBeforeUnmount, ref } from 'vue';
   import { gsap } from 'gsap';
 
   const loader = ref(null);
   const block = ref(null);
+  let intro;
 
   onMounted(() => {
-    const tl = gsap.timeline();
-
-    // PHASE 1: normal speed blink
-    tl.to(block.value, { autoAlpha: 0, duration: 0.06, repeat: 5, yoyo: true });
-
-    // PHASE 2: a little break, opacity 0 for a while
-    tl.to(block.value, { autoAlpha: 0, duration: 0.01 }) // Fast disappearance
-    //  .to(block.value, { duration: 0.10, delay: 0.10 }); // Adding delay of 1 second
-
-    // PHASE 3: 3 fast blink
-    tl.to(block.value, { autoAlpha: 1, duration: 0.08, repeat: 5, yoyo: true, immediateRender: false });
-    tl.to(block.value, { autoAlpha: 1, duration: 0.02, repeat: 5, yoyo: true, immediateRender: false });
-
-    // PHASE 4: Preloader FADE OFF with a delay of 500ms
-    tl.to(loader.value, { autoAlpha: 0, duration: 0.16, delay: 0.05 });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(loader.value, { autoAlpha: 0 });
+      return;
+    }
+    // Short entrance without rapid flashing.
+    intro = gsap.to(loader.value, { autoAlpha: 0, duration: 0.2, delay: 0.25 });
   });
+  onBeforeUnmount(() => intro?.kill());
   </script>
 
 
@@ -64,6 +57,7 @@
     justify-content: center;
     align-items: center;
     opacity: 1;
+    pointer-events: none;
     z-index: 9999999;
   }
 
