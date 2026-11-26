@@ -3,5 +3,5 @@
 </template>
 
 <script setup>
-definePageMeta({ redirect: '/?view=about' });
+definePageMeta({ redirect: '/#about' });
 </script>

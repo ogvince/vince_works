@@ -1,7 +1,7 @@
 <template>
-  <header ref="headerElement" @keydown.esc="closeAll">
+  <header ref="headerElement" class="legacy-header" @keydown.esc="closeAll">
     <div id="vince_works-logo" @click="closeAll">
-      <NuxtLink to="/" aria-label="Back to home">
+      <NuxtLink :to="homePath" :aria-label="french ? 'Retour à l’accueil' : 'Back to home'">
         <svg id="text-logo" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.026 57.214">
           <g id="logo">
             <g>
@@ -41,10 +41,18 @@
     </button>
 
     <div v-if="menuOpen" class="overlay-menu" @click="closeAll">
-      <NuxtLink to="/?view=projects">Projects</NuxtLink>
+      <NuxtLink :to="french ? '/fr/projects' : '/projects'">{{ french ? 'Projets' : 'Work' }}</NuxtLink>
     </div>
     <div v-if="menuOpen" class="overlay-menu overlay-menu--lower" @click="closeAll">
-      <NuxtLink to="/?view=about">About</NuxtLink>
+      <NuxtLink :to="homePath + '#about'">{{ french ? 'À propos' : 'About' }}</NuxtLink>
+    </div>
+    <div v-if="menuOpen" class="overlay-menu overlay-menu--languages" role="group" :aria-label="french ? 'Langue' : 'Language'">
+      <NuxtLink v-for="language in languages" :key="language"
+        :to="{ path: languagePath(language), query: route.query, hash: route.hash }"
+        :lang="language" :hreflang="language" :aria-current="language === locale ? 'true' : undefined"
+        @click="closeAll">
+        {{ language.toUpperCase() }}
+      </NuxtLink>
     </div>
 
     <div v-if="mailOpen" class="overlay-menu" @click="closeAll">
@@ -54,9 +62,19 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue';
+
+const props = defineProps({ locale: { type: String, default: 'en' } });
+const french = computed(() => props.locale === 'fr');
+const homePath = computed(() => french.value ? '/fr' : '/');
 
 const route = useRoute();
+const languages = ['fr', 'en'];
+const languagePath = (language) => {
+  const prefix = language === 'fr' ? '/fr' : '';
+  const isProjects = /\/projects\/?$/.test(route.path);
+  return isProjects ? prefix + '/projects' : prefix || '/';
+};
 const headerElement = ref(null);
 
 const menuOpen = ref(false);
@@ -105,7 +123,7 @@ onBeforeUnmount(() => {
   color: inherit;
 }
 
-header :focus-visible {
+.legacy-header :focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -120,7 +138,7 @@ header :focus-visible {
   opacity: 0;
 }
 
-header {
+.legacy-header {
   position: fixed;
   top: 10px;
   left: calc(50vw - 220px);
@@ -218,6 +236,28 @@ header {
   &--lower {
     top: 150px;
   }
+  &--languages {
+    top: 220px;
+
+    a {
+      flex: 1;
+    }
+
+    a + a {
+      border-left: 1px solid #ccc;
+    }
+
+    a[aria-current] {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  a:focus-visible {
+    position: relative;
+    outline: 2px solid #161616;
+    outline-offset: -5px;
+  }
 
 }
 
@@ -226,7 +266,7 @@ header {
 }
 
 @media screen and (max-width: 700px) {
-  header {
+  .legacy-header {
     top: 10px;
     left: 10px;
     width: calc(100vw - 20px);
@@ -242,6 +282,9 @@ header {
     &--lower {
       top: 150px;
     }
+    &--languages {
+      top: 220px;
+    }
   }
 }
 
@@ -256,7 +299,7 @@ header {
 }
 
 @media screen and (max-width: 160px) {
-  header {
+  .legacy-header {
     display: none;
   }
 }

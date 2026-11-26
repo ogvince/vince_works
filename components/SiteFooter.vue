@@ -1,10 +1,17 @@
 <template>
   <footer class="site-footer">
-    <NuxtLink to="/?view=legal" aria-label="© 2026 - vince.works — Legal notice" title="Legal notice">
-      © 2026 - vince.works
+    <NuxtLink :to="{ path: locale === 'fr' ? '/fr' : '/', query: { view: 'legal' } }"
+      :aria-label="`© ${year} - vince.works — ${legal}`" :title="legal">
+      © {{ year }} - vince.works
     </NuxtLink>
   </footer>
 </template>
+
+<script setup>
+const props = defineProps({ locale: { type: String, default: 'en' } });
+const year = useState('copyright-year', () => new Date().getUTCFullYear());
+const legal = computed(() => props.locale === 'fr' ? 'Mentions légales' : 'Legal notice');
+</script>
 
 <style scoped>
 .site-footer {

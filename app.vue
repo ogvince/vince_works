@@ -1,13 +1,7 @@
 <template>
 <!-- Welcome to my website - hello@vince.works -->
   <div id="vince_works">
-    <Head>
-      <Title>vince.works — Work in progress</Title>
-   </Head>
-    <Loader/>
-    <Header/>
     <NuxtPage />
-    <SiteFooter />
   </div>
 </template>
 
@@ -21,14 +15,9 @@
   box-sizing: border-box;
 }
 
-body{
+body {
   margin: 0;
-  padding: 0;
-  position: fixed;
-  top:0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  background: #000;
 }
 @font-face {
   font-family: "Lausanne 500";

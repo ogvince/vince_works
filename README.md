@@ -1,23 +1,12 @@
 # vince_works
 
-## ASCII home
+## Homepage
 
-The home page uses a heatmap-colored OGL background inspired by the Codrops ASCII
-shader tutorial. This temporary WORK IN PROGRESS version keeps the header and
-loader, with one persistent ASCII scene behind all content views.
-
-- `/`: rotating activity labels, all in two words.
-- `/?view=projects`: REBUILDING MY PORTFOLIO, over the same dark overlay as About and Legal.
-- `/?view=about`: the existing About content in a scrollable, darkened overlay.
-- `/?view=legal`: English legal notice, also linked by the persistent footer.
-
-The logo returns to the home view. Menu links change only the content; the
-canvas is not remounted. Browser back/forward and direct links work normally.
-The old `/projects` and `/about` URLs redirect to the corresponding home view.
-`/mentions-legales` redirects to the legal view. The footer reads
-`© 2026 - vince.works` on every view. The bottom-right pause button controls
-both ASCII animation and activity text without storing any preference.
-The previous portfolio remains recoverable from Git history.
+- `/`: English homepage.
+- `/fr`: French homepage, using the same Nuxt page and components.
+- `/projects` and `/fr/projects`: selected work from the WebGL branch, with one full-screen slide per wheel or swipe gesture and a project index. The former `?view=projects` links redirect here.
+- `/#about`: new About section. `/about` and `/?view=about` are compatibility redirects.
+- `/?view=legal`: legal notice. French Work and Legal links retain the `/fr` path.
 
 ```sh
 npm install
@@ -26,23 +15,21 @@ npm run dev
 
 Production check: `npm run build`.
 
-- `pages/index.vue`: full-screen home layout and centered Lausanne activity text.
-  Edit `activities` for the messages and `intervalMs` for the timing (700 ms,
-  hard cuts with no transition). The text pauses for reduced motion and in hidden tabs;
-  screen readers receive the complete static list instead of repeated announcements.
+- `content/home.mjs`: French and English homepage copy and metadata. To add an
+  expertise, add its stable ID to `expertiseIds` and a matching category in both locales.
+- `components/EditorialHome.vue` and `assets/editorial-home.css`: shared editorial layout,
+  native HTML accordions and responsive styles. Service descriptions and lists are server rendered.
+- `components/LegacyLanding.vue`: original ASCII overlay for Legal.
+- `content/projects.mjs`: project order, captions and existing desktop/mobile videos.
+- `components/ProjectReel.vue`, `utils/projectDistortion.js` and
+  `assets/shaders/project-refraction.frag`: full-page reel, original caption and OGL glass transition.
 - `components/AsciiBackground.client.vue`: OGL lifecycle and settings.
   Adjust `uSpeed` (currently `0.12`), `uFrequency` (`3.2`) and `cellSize`
   (`10` on mobile, `12` on desktop) to tune the animation.
-- `components/AboutContent.vue`: About text, links and overlay styles.
 - `components/ContentPanel.vue`: shared readable, scrollable overlay layout.
 - `components/LegalContent.vue`: publisher Vincent G., Netlify hosting, privacy
-  and credits. No publisher address is displayed, at the owner's request.
-  The owner confirmed this is a personal, non-professional site. Before publication,
-  ensure the host has the owner's complete identity for the anonymity exemption
-  under LCEN article 1-1 II. Revisit the legal notice if the site's status changes.
-  Netlify's address was verified on its official terms page on 2026-09-23;
-  no unverified host telephone number has been added. Check hosting features
-  and the actual email retention practice against the privacy wording before launch.
+  and credits in both languages. The notice carries over the existing publisher and hosting
+  details. Verify the details against the site's professional status before publication.
 - `assets/shaders/noise.frag`: animated organic shapes.
 - `assets/shaders/ascii.frag`: glyph density and the saturated heatmap palette
   (violet/blue through cyan, green and yellow to red) on black.
