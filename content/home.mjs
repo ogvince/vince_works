@@ -1,7 +1,7 @@
 export const siteUrl = 'https://vince.works';
 export const email = 'hello@vince.works';
 export const signature = 'Whatever works.';
-export const headline = 'Independent by design.';
+export const headline = 'Beyond a single medium.';
 
 // IDs stay the same across languages so deep links survive a language change.
 export const expertiseIds = ['branding', 'graphic-design', 'web', 'motion', 'content'];
@@ -31,27 +31,27 @@ export const home = {
       social: 'Collaborations on Instagram',
     },
     hero: {
-      role: 'Independent art director & multidisciplinary designer.',
-      text: 'I create identities, images and experiences across graphic design, digital media, motion and physical objects.',
+      role: 'Art direction & multidisciplinary design.',
+      text: 'A creative approach driven by visual culture, curiosity and the interplay between disciplines.',
       location: 'Based in France — Available worldwide.',
       expertise: 'Explore my expertise', contact: 'Get in touch',
     },
     about: {
-      label: 'About', title: 'An independent practice. A multidisciplinary approach.',
+      label: 'About', title: 'At the intersection of disciplines.',
       highlights: [
-        { term: 'independent', image: '/images/slider/artisan.jpg' },
-        { term: 'experimentation', image: '/images/expertise/motion.jpg' },
-        { term: 'visual worlds', image: '/images/slider/colors.jpg' },
+        { term: 'multidisciplinary', image: '/images/slider/artisan.jpg' },
+        { term: 'creative practices', image: '/images/expertise/motion.jpg' },
+        { term: 'alternative cultures', image: '/images/slider/colors.jpg' },
       ],
       paragraphs: [
-        "I'm an independent art director and designer behind vince.works.",
-        'After several years working in digital agencies, I chose to pursue an independent practice driven by curiosity, experimentation and meaningful collaborations.',
-        'I work with brands, businesses, artists and cultural organisations to create and develop their visual worlds. My approach combines creative thinking, visual sensitivity and technical expertise without being confined to a single medium.',
+        "I'm an art director and multidisciplinary designer working at the intersection of graphic design, technology, imagery and contemporary culture.",
+        "After several years in digital agencies, I've developed a cross-disciplinary approach to design, where different creative practices complement, influence and expand one another.",
+        'Drawing inspiration from music, art, design and alternative cultures, I approach each project with curiosity, creative sensitivity and a willingness to explore new directions.',
       ],
     },
     expertise: {
-      label: 'Expertise', title: 'From ideas to tangible outcomes.',
-      intro: 'Complementary disciplines brought together or explored individually, depending on the nature and ambitions of each project.',
+      label: 'Expertise', title: 'Versatility as a creative strength.',
+      intro: 'My areas of expertise are not isolated disciplines. Together, they form a creative and technical toolkit that allows me to develop distinctive, relevant and tailored responses to each project.',
       categories: {
         branding: {
           title: 'Art Direction & Branding',
@@ -82,31 +82,31 @@ export const home = {
       },
     },
     approach: {
-      label: 'Approach', title: 'One vision. Multiple forms of expression.',
+      label: 'Approach', title: 'Propose. Explore. Create.',
       highlights: [
-        { term: 'intention', image: '/images/slider/frames.jpg' },
-        { term: 'specialists', image: '/images/slider/screen-print.jpg' },
+        { term: 'creative thinking', image: '/images/slider/frames.jpg' },
+        { term: 'visual worlds', image: '/images/slider/screen-print.jpg' },
         { term: 'quality of execution', image: '/images/expertise/graphic-design.jpg' },
       ],
       paragraphs: [
-        'I approach each project as a whole. Rather than starting with a medium or a technique, I start with an intention, a context and an identity to be built.',
-        'The combination of my skills allows me to maintain continuity between art direction, design and execution, while collaborating with specialists whenever a project calls for it.',
-        'Every project is approached individually, with particular attention to consistency, detail and quality of execution.',
+        'Beyond execution, I place creative thinking and initiative at the heart of my work. Understanding context, questioning assumptions, exploring different directions and identifying possibilities that bring greater meaning to a project.',
+        'My versatility allows me to move beyond the limitations of a single medium and build cohesive visual worlds that extend across both digital and physical spaces.',
+        'From the initial intuition to the finest detail, I seek a balance between artistic intent, relevance and quality of execution.',
       ],
     },
     collaborations: {
-      label: 'Collaborations', title: 'Collaborations at different scales.',
-      intro: 'I work on individual projects as well as long-term collaborations, depending on the needs and ambitions of my clients.',
+      label: 'Collaborations', title: 'Good ideas grow through collaboration.',
+      intro: 'I value collaborations built on dialogue, trust and the desire to create something distinctive. I work with brands, businesses, artists, agencies and cultural organisations on both individual projects and long-term partnerships.',
       models: [
-        { title: 'Project-based collaborations', text: 'A visual identity, a website, a campaign, an event or a specific creative production.' },
-        { title: 'Ongoing creative support', text: 'Ongoing art direction, development of visual identities and regular content creation.' },
-        { title: 'Creative partnerships', text: 'Collaborations with agencies, studios, collectives and creative teams on selected projects.' },
+        { title: 'Project-based collaborations', text: 'From the conception of an identity to the creation of a complete experience.' },
+        { title: 'Ongoing creative support', text: 'Ongoing art direction, visual development and content creation.' },
+        { title: 'Creative partnerships', text: 'Complementary expertise in pursuit of a shared vision.' },
       ],
     },
     contact: {
       label: 'Contact', title: "Let's make something.",
-      intro: "An idea, a project or something we could create together? Let's talk.",
-      availability: 'Available for independent projects and creative collaborations in France and worldwide.',
+      intro: 'An idea to develop, a visual world to build, or simply a conversation to start?',
+      availability: "Let's talk.",
       action: 'Get in touch',
     },
     footer: 'Footer',
@@ -124,27 +124,27 @@ export const home = {
       social: 'Collaborations sur Instagram',
     },
     hero: {
-      role: 'Directeur artistique & designer multidisciplinaire indépendant.',
-      text: 'Je conçois des identités, des images et des expériences à travers le graphisme, le numérique, le mouvement et les supports physiques.',
+      role: 'Direction artistique & design multidisciplinaire.',
+      text: 'Une approche créative nourrie par la culture visuelle, la curiosité et la rencontre des disciplines.',
       location: "Basé en France — Disponible à l'international.",
       expertise: 'Découvrir mes expertises', contact: 'Me contacter',
     },
     about: {
-      label: 'À propos', title: 'Une pratique indépendante. Une approche multidisciplinaire.',
+      label: 'À propos', title: 'À la croisée des disciplines.',
       highlights: [
-        { term: 'indépendant', image: '/images/slider/artisan.jpg' },
-        { term: 'expérimentation', image: '/images/expertise/motion.jpg' },
-        { term: 'univers visuels', image: '/images/slider/colors.jpg' },
+        { term: 'multidisciplinaire', image: '/images/slider/artisan.jpg' },
+        { term: 'approche transversale', image: '/images/expertise/motion.jpg' },
+        { term: 'cultures alternatives', image: '/images/slider/colors.jpg' },
       ],
       paragraphs: [
-        "Je suis directeur artistique et designer indépendant, à l'origine de vince.works.",
-        "Après plusieurs années d'expérience en agence digitale, j'ai choisi de développer une pratique indépendante, guidée par la curiosité, l'expérimentation et la volonté de construire des collaborations qui ont du sens.",
-        "J'accompagne les marques, les entreprises, les artistes et les acteurs culturels dans la conception et le développement de leurs univers visuels. Mon approche associe réflexion créative, sensibilité graphique et maîtrise technique, sans me limiter à un seul médium.",
+        "Je suis directeur artistique et designer multidisciplinaire. Mon travail se situe à la rencontre du graphisme, de la technologie, de l'image et de la culture contemporaine.",
+        "Après plusieurs années en agence digitale, j'ai développé une approche transversale de la création, où les disciplines se complètent, s'influencent et ouvrent de nouvelles possibilités.",
+        "Nourri par la musique, l'art, le design et les cultures alternatives, j'aborde chaque projet avec curiosité, sensibilité et une volonté constante d'explorer de nouvelles pistes.",
       ],
     },
     expertise: {
-      label: 'Expertises', title: "De l'idée à sa matérialisation.",
-      intro: 'Des expertises complémentaires, mobilisées individuellement ou conjointement selon la nature et les ambitions de chaque projet.',
+      label: 'Expertises', title: 'La polyvalence comme force créative.',
+      intro: "Mes expertises ne sont pas des disciplines isolées. Elles constituent un ensemble de ressources créatives et techniques me permettant d'imaginer des réponses pertinentes, singulières et adaptées à chaque projet.",
       categories: {
         branding: {
           title: 'Direction artistique & identité visuelle',
@@ -175,31 +175,31 @@ export const home = {
       },
     },
     approach: {
-      label: 'Approche', title: "Une vision. Plusieurs moyens d'expression.",
+      label: 'Approche', title: 'Proposer. Explorer. Concrétiser.',
       highlights: [
-        { term: 'intention', image: '/images/slider/frames.jpg' },
-        { term: 'spécialistes', image: '/images/slider/screen-print.jpg' },
-        { term: 'qualité de réalisation', image: '/images/expertise/graphic-design.jpg' },
+        { term: 'proposition créative', image: '/images/slider/frames.jpg' },
+        { term: 'univers cohérents', image: '/images/slider/screen-print.jpg' },
+        { term: "qualité d'exécution", image: '/images/expertise/graphic-design.jpg' },
       ],
       paragraphs: [
-        "Je considère chaque projet dans sa globalité. Plutôt que de partir d'un support ou d'une technique, je pars d'une intention, d'un contexte et d'une identité à construire.",
-        "La complémentarité de mes expertises me permet d'assurer une continuité entre la direction artistique, la conception et l'exécution, tout en collaborant avec des spécialistes lorsque le projet le nécessite.",
-        'Chaque projet bénéficie d’une approche sur mesure, avec une attention particulière portée à la cohérence, aux détails et à la qualité de réalisation.',
+        "Au-delà de la réalisation, j'accorde une place essentielle à la réflexion et à la proposition créative. Comprendre un contexte, questionner les évidences, explorer différentes directions et identifier les possibilités qui donnent davantage de sens au projet.",
+        "Ma polyvalence me permet de dépasser les contraintes d'un seul support et de construire des univers cohérents, capables de se déployer aussi bien dans le numérique que dans le monde physique.",
+        "De l'intuition initiale au dernier détail, je recherche un équilibre entre intention artistique, pertinence et qualité d'exécution.",
       ],
     },
     collaborations: {
-      label: 'Collaborations', title: 'Des collaborations à différentes échelles.',
-      intro: "J'interviens aussi bien sur des projets ponctuels que dans le cadre de collaborations à long terme, en fonction des besoins et des ambitions de mes clients.",
+      label: 'Collaborations', title: 'Des rencontres aux projets.',
+      intro: "J'apprécie les collaborations fondées sur l'échange, la confiance et l'envie de construire quelque chose de singulier. J'interviens auprès de marques, d'entreprises, d'artistes, d'agences et d'acteurs culturels, aussi bien sur des projets ponctuels que dans la durée.",
       models: [
-        { title: 'Projets sur mesure', text: 'Une identité visuelle, un site web, une campagne, un événement ou une production spécifique.' },
-        { title: 'Accompagnement créatif continu', text: "Direction artistique récurrente, développement d'univers visuels et création régulière de contenus." },
-        { title: 'Collaborations & renfort créatif', text: "Interventions auprès d'agences, de studios, de collectifs et d'équipes créatives sur des projets spécifiques." },
+        { title: 'Projets sur mesure', text: "De la conception d'une identité à la réalisation d'une expérience complète." },
+        { title: 'Accompagnement créatif', text: 'Direction artistique, développement visuel et création de contenu dans la durée.' },
+        { title: 'Synergies créatives', text: "Des expertises complémentaires au service d'une vision commune." },
       ],
     },
     contact: {
       label: 'Contact', title: "Let's make something.",
-      intro: 'Une idée, un projet ou une envie de collaborer ? Échangeons.',
-      availability: "Disponible pour des projets indépendants et des collaborations créatives, en France et à l'international.",
+      intro: 'Une idée à développer, un univers à construire ou simplement une conversation à engager ?',
+      availability: 'Parlons-en.',
       action: 'Me contacter',
     },
     footer: 'Pied de page',
