@@ -29,6 +29,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
+.is-contact .contact-screen { bottom: 10px; }
 .editorial, .editorial * { user-select: text; -webkit-user-select: text; }
 .editorial a, .editorial button { color: inherit; }
 .editorial a:focus-visible, .editorial button:focus-visible, summary:focus-visible {
@@ -128,7 +129,12 @@
   background: #0a0a0a;
   font: 300 var(--type-meta) / 1.3 'Lausanne 300', sans-serif;
 }
-.button.button-primary { background: var(--paper); border-color: var(--paper); color: #0a0a0a; }
+.button.button-primary {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: #0a0a0a;
+  text-transform: uppercase;
+}
 .button:hover { border-color: var(--paper); text-decoration: underline; text-underline-offset: 0.25em; }
 .editorial-section {
   display: grid;
@@ -137,7 +143,6 @@
   justify-items: center;
   text-align: center;
   padding-block: clamp(1.5rem, 5vh, 5rem);
-  border-top: 1px solid var(--rule);
 }
 .section-content { width: min(100%, 68rem); }
 .section-content h2 {
@@ -158,8 +163,6 @@
   text-align: start;
 }
 .expertise-row, .collaborations > li { border-bottom: 1px solid var(--rule); }
-.expertise-row[open], .collaborations > li.is-selected { border-bottom-color: var(--paper); }
-.expertise-row[open] .row-index, .collaborations > li.is-selected .row-index { color: var(--paper); }
 .collaborations > li:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 .expertise-row summary, .collaborations > li {
   display: grid;
@@ -170,7 +173,6 @@
 }
 .expertise-row summary { cursor: pointer; list-style: none; }
 .expertise-row summary::-webkit-details-marker { display: none; }
-.expertise-row summary:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
 .row-index { color: var(--muted); font-size: var(--type-meta); font-variant-numeric: tabular-nums; }
 .expertise-row h3, .collaborations h3 {
   font-size: var(--type-lead);
@@ -202,7 +204,17 @@
 .editorial .collaborations p { color: var(--muted); margin-top: 0.5rem; }
 .contact-screen .contact-section { min-height: calc(100% - 200px); }
 .email-link { overflow-wrap: anywhere; }
-.copy-email { cursor: pointer; min-inline-size: 10.5rem; justify-content: center; }
+.copy-email {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.copy-email svg { width: 18px; height: 18px; }
 .editorial .copy-feedback {
   position: absolute;
   width: 1px;

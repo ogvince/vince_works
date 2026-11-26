@@ -1,8 +1,8 @@
 <template>
-  <div id="top" ref="landing" class="editorial" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @touchcancel="touchStart = null">
+  <div id="top" ref="landing" class="editorial" :class="{ 'is-contact': active === 5 }" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @touchcancel="touchStart = null">
     <a class="skip-link" href="#main">{{ copy.ui.skip }}</a>
 
-    <p class="site-cartouche section-caption">{{ sectionNumber }} <span>{{ sectionLabel }}</span></p>
+    <p v-if="active !== 5" class="site-cartouche section-caption">{{ sectionNumber }} <span>{{ sectionLabel }}</span></p>
 
     <div v-if="sectionBackground" class="section-backdrop" aria-hidden="true">
       <img :src="sectionBackground" alt="" decoding="async">
@@ -23,8 +23,7 @@
               <p class="hero-role">{{ copy.hero.role }}</p>
               <p>{{ copy.hero.text }}</p>
               <div class="actions">
-                <a class="button button-primary" href="#expertise" @click.prevent="select(2, true)">{{ copy.hero.expertise }}</a>
-                <a class="button" href="#contact" @click.prevent="select(5, true)">{{ copy.hero.contact }}</a>
+                <a class="button button-primary" href="#about" @click.prevent="select(1, true)">{{ copy.about.label }}</a>
               </div>
             </div>
           </div>
@@ -77,7 +76,7 @@
           <p class="prose">{{ copy.collaborations.intro }}</p>
           <ol class="collaborations">
             <li v-for="(model, index) in copy.collaborations.models" :key="index"
-              :class="{ 'is-selected': selectedCollaboration === index }" tabindex="0"
+              tabindex="0"
               @pointerenter="selectedCollaboration = index"
               @pointerdown="selectedCollaboration = index"
               @focus="selectedCollaboration = index">
@@ -100,10 +99,17 @@
               <p>{{ copy.contact.availability }}</p>
             </div>
             <div class="actions">
-              <a class="button button-primary" :href="mailto">{{ copy.contact.action }}</a>
               <a class="email-link" :href="mailto">{{ email }}</a>
-              <button class="button copy-email" type="button" @click="copyEmail">
-                {{ copyStatus === 'copied' ? copy.ui.emailCopied : copy.ui.copyEmail }}
+              <button class="copy-email" type="button"
+                :aria-label="copyStatus === 'copied' ? copy.ui.emailCopied : copy.ui.copyEmail"
+                :title="copyStatus === 'copied' ? copy.ui.emailCopied : copy.ui.copyEmail" @click="copyEmail">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path v-if="copyStatus === 'copied'" d="m5 12 4 4L19 6" />
+                  <template v-else>
+                    <rect x="8" y="8" width="12" height="12" rx="1" />
+                    <path d="M15 8V4H4v11h4" />
+                  </template>
+                </svg>
               </button>
             </div>
             <p class="copy-feedback" :class="{ 'is-visible': copyStatus === 'error' }" role="status">
