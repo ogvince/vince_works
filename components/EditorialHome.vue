@@ -2,13 +2,21 @@
   <div id="top" ref="landing" class="editorial" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @touchcancel="touchStart = null">
     <a class="skip-link" href="#main">{{ copy.ui.skip }}</a>
 
+    <p class="site-cartouche section-caption">{{ sectionNumber }} <span>{{ sectionLabel }}</span></p>
+
+    <div v-if="sectionBackground" class="section-backdrop" aria-hidden="true">
+      <img :src="sectionBackground" alt="" decoding="async">
+    </div>
+    <Transition name="word-backdrop">
+      <div v-if="wordBackground" class="section-backdrop word-backdrop" aria-hidden="true">
+        <img :src="wordBackground" alt="" decoding="async">
+      </div>
+    </Transition>
+
     <main id="main" tabindex="-1">
       <section id="hero" v-show="active === 0" class="hero home-screen" aria-labelledby="hero-title">
-        <div class="hero-ascii" aria-hidden="true">
-          <AsciiBackground :paused="paused || active !== 0" />
-        </div>
+        <div class="hero-ascii" aria-hidden="true"></div>
         <div class="shell hero-inner">
-          <p class="index-label">00 <span>{{ copy.hero.location }}</span></p>
           <h1 id="hero-title" lang="en" tabindex="-1">{{ headline }}</h1>
           <div class="hero-bottom">
             <div class="hero-copy">
@@ -19,77 +27,72 @@
                 <a class="button" href="#contact" @click.prevent="select(5, true)">{{ copy.hero.contact }}</a>
               </div>
             </div>
-            <button class="animation-toggle" type="button" @click="paused = !paused">
-              {{ paused ? copy.ui.resume : copy.ui.pause }}
-            </button>
           </div>
         </div>
       </section>
 
-        <section id="about" v-show="active === 1" class="shell editorial-section home-screen" aria-labelledby="about-heading">
-          <p class="index-label">01 <span>{{ copy.about.label }}</span></p>
-          <div class="section-content">
-            <h2 id="about-heading" tabindex="-1">{{ copy.about.title }}</h2>
-            <div class="prose">
-              <p v-for="paragraph in copy.about.paragraphs" :key="paragraph">{{ paragraph }}</p>
-            </div>
-          </div>
-        </section>
+      <section id="about" v-show="active === 1" class="shell editorial-section home-screen" aria-labelledby="about-heading">
+        <div class="section-content">
+          <h2 id="about-heading" tabindex="-1">{{ copy.about.title }}</h2>
+          <BackdropProse class="prose" :paragraphs="copy.about.paragraphs" :highlights="copy.about.highlights"
+            :active="active === 1" @preview="aboutBackground = $event" />
+        </div>
+      </section>
 
-        <section id="expertise" v-show="active === 2" class="shell editorial-section home-screen" aria-labelledby="expertise-heading">
-          <p class="index-label">02 <span>{{ copy.expertise.label }}</span></p>
-          <div class="section-content">
-            <h2 id="expertise-heading" tabindex="-1">{{ copy.expertise.title }}</h2>
-            <p class="prose">{{ copy.expertise.intro }}</p>
-            <div class="expertise-list">
-              <details v-for="(id, index) in expertiseIds" :id="id" :key="id" class="expertise-row">
-                <summary>
-                  <span class="row-index" aria-hidden="true">{{ number(index) }}</span>
-                  <h3>{{ copy.expertise.categories[id].title }}</h3>
-                  <span class="expand-mark" aria-hidden="true"></span>
-                </summary>
-                <div class="expertise-content">
-                  <p>{{ copy.expertise.categories[id].description }}</p>
-                  <ul>
-                    <li v-for="service in copy.expertise.categories[id].services" :key="service">{{ service }}</li>
-                  </ul>
-                  <p v-if="copy.expertise.categories[id].note">{{ copy.expertise.categories[id].note }}</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </section>
-
-        <section id="approach" v-show="active === 3" class="shell editorial-section home-screen" aria-labelledby="approach-heading">
-          <p class="index-label">03 <span>{{ copy.approach.label }}</span></p>
-          <div class="section-content">
-            <h2 id="approach-heading" tabindex="-1">{{ copy.approach.title }}</h2>
-            <div class="prose">
-              <p v-for="paragraph in copy.approach.paragraphs" :key="paragraph">{{ paragraph }}</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="collaborations" v-show="active === 4" class="shell editorial-section home-screen" aria-labelledby="collaborations-heading">
-          <p class="index-label">04 <span>{{ copy.collaborations.label }}</span></p>
-          <div class="section-content">
-            <h2 id="collaborations-heading" tabindex="-1">{{ copy.collaborations.title }}</h2>
-            <p class="prose">{{ copy.collaborations.intro }}</p>
-            <ol class="collaborations">
-              <li v-for="(model, index) in copy.collaborations.models" :key="index">
+      <section id="expertise" v-show="active === 2" class="shell editorial-section home-screen" aria-labelledby="expertise-heading">
+        <div class="section-content">
+          <h2 id="expertise-heading" tabindex="-1">{{ copy.expertise.title }}</h2>
+          <p class="prose">{{ copy.expertise.intro }}</p>
+          <div class="expertise-list">
+            <details v-for="(id, index) in expertiseIds" :id="id" :key="id" name="home-expertise" class="expertise-row"
+              @toggle="onExpertiseToggle(id, $event)">
+              <summary>
                 <span class="row-index" aria-hidden="true">{{ number(index) }}</span>
-                <div>
-                  <h3>{{ model.title }}</h3>
-                  <p>{{ model.text }}</p>
-                </div>
-              </li>
-            </ol>
+                <h3>{{ copy.expertise.categories[id].title }}</h3>
+                <span class="expand-mark" aria-hidden="true"></span>
+              </summary>
+              <div class="expertise-content">
+                <p>{{ copy.expertise.categories[id].description }}</p>
+                <ul>
+                  <li v-for="service in copy.expertise.categories[id].services" :key="service">{{ service }}</li>
+                </ul>
+                <p v-if="copy.expertise.categories[id].note">{{ copy.expertise.categories[id].note }}</p>
+              </div>
+            </details>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <div v-show="active === 5" class="shell home-screen contact-screen">
+      <section id="approach" v-show="active === 3" class="shell editorial-section home-screen" aria-labelledby="approach-heading">
+        <div class="section-content">
+          <h2 id="approach-heading" tabindex="-1">{{ copy.approach.title }}</h2>
+          <BackdropProse class="prose" :paragraphs="copy.approach.paragraphs" :highlights="copy.approach.highlights"
+            :active="active === 3" @preview="approachBackground = $event" />
+        </div>
+      </section>
+
+      <section id="collaborations" v-show="active === 4" class="shell editorial-section home-screen" aria-labelledby="collaborations-heading">
+        <div class="section-content">
+          <h2 id="collaborations-heading" tabindex="-1">{{ copy.collaborations.title }}</h2>
+          <p class="prose">{{ copy.collaborations.intro }}</p>
+          <ol class="collaborations">
+            <li v-for="(model, index) in copy.collaborations.models" :key="index"
+              :class="{ 'is-selected': selectedCollaboration === index }" tabindex="0"
+              @pointerenter="selectedCollaboration = index"
+              @pointerdown="selectedCollaboration = index"
+              @focus="selectedCollaboration = index">
+              <span class="row-index" aria-hidden="true">{{ number(index) }}</span>
+              <div>
+                <h3>{{ model.title }}</h3>
+                <p>{{ model.text }}</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div v-show="active === 5" class="shell home-screen contact-screen">
         <section id="contact" class="editorial-section contact-section" aria-labelledby="contact-heading">
-          <p class="index-label">05 <span>{{ copy.contact.label }}</span></p>
           <div class="section-content">
             <h2 id="contact-heading" lang="en" tabindex="-1">{{ copy.contact.title }}</h2>
             <div class="prose">
@@ -99,33 +102,35 @@
             <div class="actions">
               <a class="button button-primary" :href="mailto">{{ copy.contact.action }}</a>
               <a class="email-link" :href="mailto">{{ email }}</a>
+              <button class="button copy-email" type="button" @click="copyEmail">
+                {{ copyStatus === 'copied' ? copy.ui.emailCopied : copy.ui.copyEmail }}
+              </button>
             </div>
+            <p class="copy-feedback" :class="{ 'is-visible': copyStatus === 'error' }" role="status">
+              {{ copyStatus === 'error' ? copy.ui.copyError : copyStatus === 'copied' ? copy.ui.emailCopied : '' }}
+            </p>
           </div>
         </section>
-    <footer id="footer" class="editorial-footer">
-      <p class="index-label">06 <span>{{ copy.footer }}</span></p>
-      <p class="footer-signature" lang="en">{{ signature }}</p>
-      <div class="footer-meta">
-        <span>© {{ year }} — vince.works</span>
-        <span>{{ copy.hero.location }}</span>
-        <a :href="mailto">{{ email }}</a>
-        <NuxtLink :to="{ path: paths[locale], query: { view: 'legal' } }">{{ copy.ui.legal }}</NuxtLink>
+        <footer id="footer" class="editorial-footer" :aria-label="copy.footer">
+          <p class="footer-signature" lang="en">{{ signature }}</p>
+          <div class="footer-meta">
+            <span>© {{ year }} — vince.works</span>
+            <span>{{ copy.hero.location }}</span>
+            <a :href="mailto">{{ email }}</a>
+            <NuxtLink :to="{ path: paths[locale], query: { view: 'legal' } }">{{ copy.ui.legal }}</NuxtLink>
+          </div>
+          <details class="footer-social">
+            <summary>{{ copy.ui.social }}</summary>
+            <ul>
+              <li v-for="profile in collaborationProfiles" :key="profile.url"><a :href="profile.url">{{ profile.name }}</a></li>
+            </ul>
+          </details>
+        </footer>
       </div>
-      <details class="footer-social">
-        <summary>{{ copy.ui.social }}</summary>
-        <ul>
-          <li v-for="profile in collaborationProfiles" :key="profile.url"><a :href="profile.url">{{ profile.name }}</a></li>
-        </ul>
-      </details>
-    </footer>
-        </div>
     </main>
 
-    <nav class="home-pager" :aria-label="copy.ui.sections">
-      <button type="button" :disabled="active === 0" @click="select(active - 1)">{{ copy.ui.previous }}</button>
-      <span aria-live="polite">{{ number(active) }} / {{ number(sections.length - 1) }}</span>
-      <button type="button" :disabled="active === sections.length - 1" @click="select(active + 1)">{{ copy.ui.next }}</button>
-    </nav>
+    <SectionDots :label="copy.ui.sections" :items="sectionDots" :active="active"
+      @preview="previewedSection = $event" @select="selectFromDots" />
   </div>
 </template>
 
@@ -177,16 +182,77 @@ useHead(() => ({
 }));
 
 const landing = ref(null);
-const paused = ref(false);
 const route = useRoute();
 const router = useRouter();
 const sections = ['hero', 'about', 'expertise', 'approach', 'collaborations', 'contact'];
+const sectionDots = computed(() => sections.map((id, index) => ({
+  id, label: index === 0 ? copy.value.ui.home : copy.value[id].label,
+})));
 const active = ref(0);
+const aboutBackground = ref(null);
+const approachBackground = ref(null);
+const wordBackground = computed(() => sections[active.value] === 'about'
+  ? aboutBackground.value
+  : sections[active.value] === 'approach' ? approachBackground.value : null);
+const previewedSection = ref(null);
+const copyStatus = ref('');
+const selectedExpertise = ref(expertiseIds[0]);
+const selectedCollaboration = ref(0);
+const collaborationBackgrounds = ['graphic-design', 'content', 'motion'];
+const sectionBackground = computed(() => {
+  const id = {
+    expertise: selectedExpertise.value,
+    collaborations: collaborationBackgrounds[selectedCollaboration.value],
+  }[sections[active.value]];
+  return id ? `/images/expertise/${id}.jpg` : null;
+});
+const captionSection = computed(() => previewedSection.value ?? active.value);
+const sectionNumber = computed(() => String(captionSection.value).padStart(2, '0'));
+const sectionLabel = computed(() => previewedSection.value === null && active.value === 0
+  ? copy.value.hero.location
+  : sectionDots.value[captionSection.value].label);
 let wheelTimer;
 let wheelMode;
 let wheelDistance = 0;
 let touchStart = null;
 let gestureUnlockAt = 0;
+let copyTimer;
+
+async function onExpertiseToggle(id, event) {
+  const row = event.currentTarget;
+  if (!row.open) return;
+  selectedExpertise.value = id;
+  if (sections[active.value] !== 'expertise' || !window.matchMedia('(max-width: 700px)').matches) return;
+
+  await nextTick();
+  if (!row.open || sections[active.value] !== 'expertise') return;
+  const screen = currentScreen();
+  const viewport = screen.getBoundingClientRect();
+  const title = row.querySelector('summary').getBoundingClientRect();
+  const intro = row.querySelector('.expertise-content > p').getBoundingClientRect();
+  const previewBottom = intro.top + Math.min(intro.height, 72);
+  if (title.top < viewport.top + 8) {
+    screen.scrollTop += title.top - viewport.top - 8;
+  } else if (previewBottom > viewport.bottom - 12) {
+    screen.scrollTop += Math.min(previewBottom - viewport.bottom + 12, title.top - viewport.top - 8);
+  }
+}
+
+function selectFromDots(index) {
+  previewedSection.value = null;
+  select(index);
+}
+
+async function copyEmail() {
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(email);
+    copyStatus.value = 'copied';
+  } catch {
+    copyStatus.value = 'error';
+  }
+  copyTimer = setTimeout(() => { copyStatus.value = ''; }, copyStatus.value === 'error' ? 4000 : 1800);
+}
 
 function currentScreen() {
   return landing.value?.querySelectorAll('.home-screen')[active.value];
@@ -206,6 +272,7 @@ function syncHash() {
 
 async function select(index, focus = false) {
   if (index < 0 || index >= sections.length || index === active.value) return;
+  previewedSection.value = null;
   active.value = index;
   void router.replace({ path: route.path, query: route.query, hash: index ? '#' + sections[index] : '' });
   await nextTick();
@@ -249,7 +316,7 @@ function onWheel(event) {
 }
 
 function onTouchStart(event) {
-  if (event.touches.length !== 1 || event.target.closest?.('.home-pager')) {
+  if (event.touches.length !== 1 || event.target.closest?.('.section-dots')) {
     touchStart = null;
     return;
   }
@@ -296,6 +363,7 @@ onMounted(() => {
 watch(() => route.hash, syncHash);
 
 onBeforeUnmount(() => {
+  clearTimeout(copyTimer);
   clearTimeout(wheelTimer);
   window.removeEventListener('wheel', onWheel);
   window.removeEventListener('keydown', onKeyDown);

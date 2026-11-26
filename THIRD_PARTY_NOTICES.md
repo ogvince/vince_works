@@ -1,10 +1,9 @@
 # ASCII background
 
-The two-pass rendering approach and ASCII glyph shader are adapted from
+The static heatmap in `assets/ascii-still.svg` uses glyph patterns adapted from
 [Creating an ASCII Shader Using OGL](https://tympanus.net/codrops/2024/11/13/creating-an-ascii-shader-using-ogl/)
 by Andrico Karoulla and the supplied `codrops-ascii-ogl-main` example.
 The tutorial also credits the original ASCII algorithm on ShaderToy.
-The local noise shader is an independent implementation of gradient noise.
 
 ## Codrops example — MIT License
 

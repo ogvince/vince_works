@@ -37,8 +37,8 @@
 
     <section>
       <h2>05 — {{ fr ? 'Crédits' : 'Credits' }}</h2>
-      <p>{{ fr ? 'Direction artistique : vince.works.' : 'Art direction: vince.works.' }}<br />{{ fr ? 'Animation ASCII adaptée du' : 'ASCII animation adapted from' }}
-        <a href="https://tympanus.net/codrops/2024/11/13/creating-an-ascii-shader-using-ogl/" target="_blank" rel="noopener noreferrer">{{ fr ? 'tutoriel d’Andrico Karoulla pour Codrops' : 'Andrico Karoulla’s tutorial for Codrops' }} ↗</a>{{ fr ? ', avec OGL. Les licences et crédits techniques figurent dans le code source du projet.' : ', using OGL. Licences and technical credits are preserved in the project source.' }}</p>
+      <p>{{ fr ? 'Direction artistique : vince.works.' : 'Art direction: vince.works.' }}<br />{{ fr ? 'Motif ASCII adapté du' : 'ASCII artwork adapted from' }}
+        <a href="https://tympanus.net/codrops/2024/11/13/creating-an-ascii-shader-using-ogl/" target="_blank" rel="noopener noreferrer">{{ fr ? 'tutoriel d’Andrico Karoulla pour Codrops' : 'Andrico Karoulla’s tutorial for Codrops' }} ↗</a>{{ fr ? '. Les licences et crédits techniques figurent dans le code source du projet.' : '. Licences and technical credits are preserved in the project source.' }}</p>
     </section>
 
     <NuxtLink class="back-home" :to="fr ? '/fr' : '/'">{{ fr ? '← RETOUR À L’ACCUEIL' : '← BACK HOME' }}</NuxtLink>

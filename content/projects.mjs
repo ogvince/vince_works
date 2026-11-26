@@ -20,13 +20,11 @@ export const projects = [
 
 export const projectCopy = {
   en: {
-    heading: 'Selected work', previous: 'Previous', next: 'Next', index: 'Index', navigation: 'Project navigation',
-    pause: 'Pause videos', play: 'Play videos', unavailable: 'Video unavailable',
+    heading: 'Selected work', navigation: 'Project navigation', unavailable: 'Video unavailable',
     description: 'A selection of design, branding and 3D work by vince.works.',
   },
   fr: {
-    heading: 'Projets sélectionnés', previous: 'Précédent', next: 'Suivant', index: 'Index', navigation: 'Navigation des projets',
-    pause: 'Mettre les vidéos en pause', play: 'Lire les vidéos', unavailable: 'Vidéo indisponible',
+    heading: 'Projets sélectionnés', navigation: 'Navigation des projets', unavailable: 'Vidéo indisponible',
     description: 'Une sélection de projets de design, d’identité visuelle et de 3D par vince.works.',
   },
 };

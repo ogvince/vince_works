@@ -1,13 +1,33 @@
 <template>
-<!-- Welcome to my website - hello@vince.works -->
   <div id="vince_works">
     <NuxtPage />
   </div>
 </template>
+<style>
+:root {
+  --panel-width: min(440px, calc(100% - 20px));
+  --panel-height: 60px;
+  --panel-radius: 5px;
+  --panel-paper: #f2f2f2;
+}
 
+.site-cartouche {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--panel-width);
+  min-height: var(--panel-height);
+  padding: 10px 14px;
+  border-radius: var(--panel-radius);
+  background: var(--panel-paper);
+  color: #000;
+  text-align: center;
+}
 
-
-<style lang="scss">
 * {
   -webkit-user-select: none; /* Safari */
   -ms-user-select: none; /* IE 10 and IE 11 */
@@ -35,18 +55,8 @@ body {
   font-display: swap;
 }
 a, a:visited, a:focus {
-  color:black;
+  color: black;
   text-decoration: none;
-}
-
-.page-enter-active,
-.page-leave-active {
-  transition: all 0.4s;
-}
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
-  filter: blur(1rem);
 }
 
 </style>

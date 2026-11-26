@@ -2,20 +2,19 @@
   <main class="project-reel" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @touchcancel="touchStart = null">
     <h1 class="reel-sr-only">{{ copy.heading }}</h1>
 
-    <div ref="stage" class="reel-stage" aria-hidden="true">
+    <TransitionGroup ref="stage" tag="div" name="slide" class="reel-stage" aria-hidden="true">
       <video v-for="index in mediaIndexes" :key="index" :data-project-video="index"
         :class="{ 'is-current': index === displayed && failed !== active }"
-        muted loop playsinline preload="auto"
-        @loadeddata="showFrame(index, $event)" @canplay="showFrame(index, $event)"
+        muted playsinline preload="auto"
+        @loadeddata="showFrame(index)" @canplay="showFrame(index)"
         @error="onVideoError(index)">
         <source v-if="projects[index].mobile !== projects[index].desktop" :src="projects[index].mobile"
           media="(max-width: 700px)" type="video/mp4">
         <source :src="projects[index].desktop" type="video/mp4" @error="onVideoError(index)">
       </video>
-      <canvas ref="canvas" class="reel-canvas" />
-    </div>
+    </TransitionGroup>
 
-    <div class="caption-fixed" aria-live="polite" aria-atomic="true">
+    <div class="site-cartouche caption-fixed" aria-live="polite" aria-atomic="true">
       <Transition name="caption" mode="out-in">
         <div :key="caption.id" class="caption-text">
           <strong>{{ caption.title }}</strong>
@@ -25,21 +24,7 @@
     </div>
     <p v-if="failed === active" class="reel-sr-only" role="status">{{ copy.unavailable }}</p>
 
-    <nav class="reel-controls" :aria-label="copy.navigation">
-      <button type="button" @click="step(-1)">{{ copy.previous }}</button>
-      <button type="button" @click="step(1)">{{ copy.next }}</button>
-      <button type="button" @click="togglePlayback">{{ playback ? copy.pause : copy.play }}</button>
-      <details ref="indexMenu" class="reel-index">
-        <summary>{{ copy.index }}</summary>
-        <ol>
-          <li v-for="(project, index) in projects" :key="project.id">
-            <a :href="link(index)" :aria-current="active === index ? 'location' : undefined" @click.prevent="selectFromIndex(index)">
-              <span>{{ number(index) }}</span> {{ project.title }}
-            </a>
-          </li>
-        </ol>
-      </details>
-    </nav>
+    <SectionDots :label="copy.navigation" :items="projectDots" :active="active" @select="selectSlide" />
   </main>
 </template>
 
@@ -51,43 +36,41 @@ const props = defineProps({ locale: { type: String, required: true } });
 const route = useRoute();
 const router = useRouter();
 const copy = computed(() => projectCopy[props.locale]);
-const number = index => String(index + 1).padStart(2, '0');
+const projectDots = computed(() => projects.map((project, index) => ({
+  id: project.id,
+  label: `${String(index + 1).padStart(2, '0')} ${project.title}`,
+})));
 const link = index => '#' + projects[index].id;
 const stage = ref(null);
-const canvas = ref(null);
-const indexMenu = ref(null);
 const active = ref(0);
 const displayed = ref(null);
-const outgoing = ref(null);
 const failed = ref(null);
 const caption = computed(() => projects[failed.value === active.value ? active.value : displayed.value ?? active.value]);
-const playback = ref(false);
-const mediaIndexes = computed(() => [...new Set([outgoing.value, displayed.value, active.value])].filter(index => index !== null));
-let motion, engine, engineModule;
-let disposed = false;
-let transitionId = 0;
-let transitioning = false;
-let lastHandled = null;
-let direction = 1;
+const mediaIndexes = computed(() => displayed.value === null || displayed.value === active.value
+  ? [active.value]
+  : [displayed.value, active.value]);
+let nextGestureAt = 0;
 let wheelTimer;
 let wheelLatched = false;
 let wheelDistance = 0;
 let touchStart = null;
+let motionPreference;
 
-function selectSlide(index, travel = Math.sign(index - active.value)) {
+function selectSlide(index) {
   if (index === active.value) return;
-  direction = travel;
   active.value = index;
   void router.replace({ path: route.path, query: route.query, hash: link(index) });
 }
 
 function step(travel) {
-  if (transitioning) return;
-  selectSlide((active.value + travel + projects.length) % projects.length, travel);
+  const now = performance.now();
+  if (now < nextGestureAt) return;
+  nextGestureAt = now + 450;
+  selectSlide((active.value + travel + projects.length) % projects.length);
 }
 
 function onWheel(event) {
-  if (event.ctrlKey || event.target.closest?.('.reel-index ol')) return;
+  if (event.ctrlKey) return;
   event.preventDefault();
   if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
 
@@ -108,7 +91,7 @@ function onWheel(event) {
 
 function onTouchStart(event) {
   const touch = event.touches[0];
-  touchStart = event.touches.length === 1 && !event.target.closest?.('.reel-controls')
+  touchStart = event.touches.length === 1 && !event.target.closest?.('.section-dots')
     ? { x: touch.clientX, y: touch.clientY }
     : null;
 }
@@ -135,64 +118,27 @@ function onKeyDown(event) {
 function syncHash() {
   const index = projects.findIndex(project => '#' + project.id === route.hash);
   if (index < 0 || index === active.value) return;
-  direction = Math.sign(index - active.value);
   active.value = index;
 }
 
 watch(() => route.hash, syncHash);
 
 function videoAt(index) {
-  return stage.value?.querySelector(`[data-project-video="${index}"]`);
+  return stage.value?.$el.querySelector(`[data-project-video="${index}"]`);
 }
 
 function syncPlayback() {
   const video = videoAt(displayed.value);
-  if (!video) return;
-  if (!playback.value || document.hidden || transitioning) {
-    video.pause();
-    return;
-  }
-  video.play().catch(error => {
-    if (error.name !== 'AbortError' && video === videoAt(displayed.value)) playback.value = false;
-  });
+  if (!video || displayed.value !== active.value) return;
+  if (!motionPreference || motionPreference.matches || document.hidden) video.pause();
+  else if (video.paused && !video.ended) void video.play().catch(() => {});
 }
 
-function togglePlayback() {
-  playback.value = !playback.value;
-  syncPlayback();
-}
-
-function finishTransition(id) {
-  if (id !== transitionId || disposed) return;
-  transitioning = false;
-  outgoing.value = null;
-  syncPlayback();
-}
-
-async function showFrame(index, event) {
-  const video = event.currentTarget;
-  if (!motion || index !== active.value || video.readyState < 2 || lastHandled === video) return;
-  lastHandled = video;
-  const previous = displayed.value;
-  const from = videoAt(previous);
-  const id = ++transitionId;
-  engine?.stop();
-  from?.pause();
-  outgoing.value = previous;
+function showFrame(index) {
+  if (index !== active.value) return;
   displayed.value = index;
   failed.value = null;
-  transitioning = !!from && from !== video && from.readyState >= 2 && !motion.matches && !document.hidden;
-  if (!transitioning) return finishTransition(id);
-
-  try {
-    engineModule ??= import('~/utils/projectDistortion.js');
-    const { createProjectDistortion } = await engineModule;
-    if (disposed || id !== transitionId || motion.matches || document.hidden) return finishTransition(id);
-    engine ??= createProjectDistortion(canvas.value);
-    engine.play(from, video, direction, () => finishTransition(id));
-  } catch {
-    finishTransition(id);
-  }
+  syncPlayback();
 }
 
 function onVideoError(index) {
@@ -201,55 +147,37 @@ function onVideoError(index) {
   videoAt(displayed.value)?.pause();
 }
 
-function selectFromIndex(index) {
-  if (indexMenu.value) indexMenu.value.open = false;
-  selectSlide(index);
-}
-
 watch(active, async (index) => {
-  const id = ++transitionId;
-  engine?.stop();
-  outgoing.value = null;
-  transitioning = false;
   failed.value = null;
-  lastHandled = null;
   videoAt(displayed.value)?.pause();
   await nextTick();
+  if (index !== active.value) return;
   const video = videoAt(index);
-  if (id === transitionId && video?.readyState >= 2) showFrame(index, { currentTarget: video });
-  else if (id === transitionId && video?.error) onVideoError(index);
-});
+  if (video?.readyState >= 2 && video.currentTime !== 0) video.currentTime = 0;
+  checkFrame(index);
+}, { flush: 'sync' });
 
-function syncMotion() {
-  playback.value = !motion.matches;
-  if (motion.matches) engine?.stop();
-  syncPlayback();
-}
-
-function syncVisibility() {
-  if (document.hidden) engine?.stop();
-  syncPlayback();
+function checkFrame(index) {
+  const video = videoAt(index);
+  if (video?.readyState >= 2) showFrame(index);
+  else if (video?.error) onVideoError(index);
 }
 
 onMounted(() => {
-  motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  syncMotion();
-  motion.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncVisibility);
+  motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  motionPreference.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('keydown', onKeyDown);
   syncHash();
-  const video = videoAt(active.value);
-  if (video?.readyState >= 2) showFrame(active.value, { currentTarget: video });
-  else if (video?.error) onVideoError(active.value);
+  checkFrame(active.value);
 });
 
 onBeforeUnmount(() => {
-  disposed = true;
   clearTimeout(wheelTimer);
-  engine?.destroy();
-  motion?.removeEventListener('change', syncMotion);
-  document.removeEventListener('visibilitychange', syncVisibility);
+  videoAt(active.value)?.pause();
+  motionPreference?.removeEventListener('change', syncPlayback);
+  document.removeEventListener('visibilitychange', syncPlayback);
   window.removeEventListener('wheel', onWheel);
   window.removeEventListener('keydown', onKeyDown);
 });

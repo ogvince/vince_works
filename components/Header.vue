@@ -30,10 +30,8 @@
     </div>
 
     <button type="button" @click="toggleMenu" class="menu-icon header-control" id="vince_works-menu" aria-label="Menu" :aria-expanded="menuOpen">
-      <transition name="fade" mode="out-in">
-        <img v-if="!menuOpen" key="burger" src="/images/svg/burger.svg" id="burger" alt="" />
-        <img v-else key="cross" src="/images/svg/cross.svg" id="cross" alt="" />
-      </transition>
+      <img v-if="!menuOpen" src="/images/svg/burger.svg" id="burger" alt="" />
+      <img v-else src="/images/svg/cross.svg" id="cross" alt="" />
     </button>
 
     <button type="button" @click="toggleMail" class="header-control" id="vince_works-mail" aria-label="Contact" :aria-expanded="mailOpen">
@@ -128,16 +126,6 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.15s;
-}
-
-.fade-enter,
-.fade-leave-to {
-  opacity: 0;
-}
-
 .legacy-header {
   position: fixed;
   top: 10px;
@@ -147,7 +135,7 @@ onBeforeUnmount(() => {
   width: 440px;
   height: 60px;
   background: #161616;
-  border-radius: 5px;
+  border-radius: var(--panel-radius);
 }
 
 #vince_works-logo {
@@ -220,27 +208,33 @@ onBeforeUnmount(() => {
   top: 80px;
   left: calc(50vw - 220px);
   width: 440px;
-  height: 60px;
+  height: var(--panel-height);
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f2f2f2;
-  border-radius: 5px;
+  background-color: var(--panel-paper);
+  border-radius: var(--panel-radius);
   font-family: "Lausanne 500";
   a{
     width:100%;
     height:100%;
     text-align: center;
-    line-height: 60px;
+    line-height: var(--panel-height);
   }
   &--lower {
     top: 150px;
   }
-  &--languages {
+  &.overlay-menu--languages {
     top: 220px;
+    left: 50%;
+    width: 132px;
+    height: 36px;
+    transform: translateX(-50%);
+    font-size: 0.8125rem;
 
     a {
       flex: 1;
+      line-height: 36px;
     }
 
     a + a {
@@ -281,9 +275,6 @@ onBeforeUnmount(() => {
 
     &--lower {
       top: 150px;
-    }
-    &--languages {
-      top: 220px;
     }
   }
 }

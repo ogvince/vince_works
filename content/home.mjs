@@ -26,8 +26,9 @@ export const home = {
     ui: {
       nav: 'Main navigation', languages: 'Language', index: 'Index / About', work: 'Work',
       contact: 'Contact', skip: 'Skip to content', legal: 'Legal notice', top: 'Back to top',
-      sections: 'Sections', previous: 'Previous', next: 'Next',
-      social: 'Collaborations on Instagram', pause: 'Pause animation', resume: 'Resume animation',
+      sections: 'Sections', home: 'Home',
+      copyEmail: 'Copy email address', emailCopied: 'Copied', copyError: 'Copy unavailable. Select the address to copy it manually.',
+      social: 'Collaborations on Instagram',
     },
     hero: {
       role: 'Independent art director & multidisciplinary designer.',
@@ -37,6 +38,11 @@ export const home = {
     },
     about: {
       label: 'About', title: 'An independent practice. A multidisciplinary approach.',
+      highlights: [
+        { term: 'independent', image: '/images/slider/artisan.jpg' },
+        { term: 'experimentation', image: '/images/expertise/motion.jpg' },
+        { term: 'visual worlds', image: '/images/slider/colors.jpg' },
+      ],
       paragraphs: [
         "I'm an independent art director and designer behind vince.works.",
         'After several years working in digital agencies, I chose to pursue an independent practice driven by curiosity, experimentation and meaningful collaborations.',
@@ -77,6 +83,11 @@ export const home = {
     },
     approach: {
       label: 'Approach', title: 'One vision. Multiple forms of expression.',
+      highlights: [
+        { term: 'intention', image: '/images/slider/frames.jpg' },
+        { term: 'specialists', image: '/images/slider/screen-print.jpg' },
+        { term: 'quality of execution', image: '/images/expertise/graphic-design.jpg' },
+      ],
       paragraphs: [
         'I approach each project as a whole. Rather than starting with a medium or a technique, I start with an intention, a context and an identity to be built.',
         'The combination of my skills allows me to maintain continuity between art direction, design and execution, while collaborating with specialists whenever a project calls for it.',
@@ -108,8 +119,9 @@ export const home = {
     ui: {
       nav: 'Navigation principale', languages: 'Langue', index: 'Index / À propos', work: 'Projets',
       contact: 'Contact', skip: 'Aller au contenu', legal: 'Mentions légales', top: 'Retour en haut',
-      sections: 'Sections', previous: 'Précédent', next: 'Suivant',
-      social: 'Collaborations sur Instagram', pause: 'Suspendre l’animation', resume: 'Reprendre l’animation',
+      sections: 'Sections', home: 'Accueil',
+      copyEmail: 'Copier l’adresse', emailCopied: 'Copié', copyError: 'Copie indisponible. Sélectionne l’adresse pour la copier.',
+      social: 'Collaborations sur Instagram',
     },
     hero: {
       role: 'Directeur artistique & designer multidisciplinaire indépendant.',
@@ -119,6 +131,11 @@ export const home = {
     },
     about: {
       label: 'À propos', title: 'Une pratique indépendante. Une approche multidisciplinaire.',
+      highlights: [
+        { term: 'indépendant', image: '/images/slider/artisan.jpg' },
+        { term: 'expérimentation', image: '/images/expertise/motion.jpg' },
+        { term: 'univers visuels', image: '/images/slider/colors.jpg' },
+      ],
       paragraphs: [
         "Je suis directeur artistique et designer indépendant, à l'origine de vince.works.",
         "Après plusieurs années d'expérience en agence digitale, j'ai choisi de développer une pratique indépendante, guidée par la curiosité, l'expérimentation et la volonté de construire des collaborations qui ont du sens.",
@@ -159,6 +176,11 @@ export const home = {
     },
     approach: {
       label: 'Approche', title: "Une vision. Plusieurs moyens d'expression.",
+      highlights: [
+        { term: 'intention', image: '/images/slider/frames.jpg' },
+        { term: 'spécialistes', image: '/images/slider/screen-print.jpg' },
+        { term: 'qualité de réalisation', image: '/images/expertise/graphic-design.jpg' },
+      ],
       paragraphs: [
         "Je considère chaque projet dans sa globalité. Plutôt que de partir d'un support ou d'une technique, je pars d'une intention, d'un contexte et d'une identité à construire.",
         "La complémentarité de mes expertises me permet d'assurer une continuité entre la direction artistique, la conception et l'exécution, tout en collaborant avec des spécialistes lorsque le projet le nécessite.",
