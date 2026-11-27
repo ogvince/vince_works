@@ -1,7 +1,7 @@
 export const siteUrl = 'https://vince.works';
 export const email = 'hello@vince.works';
 export const signature = 'Whatever works.';
-export const headline = 'Beyond a single medium.';
+export const headline = 'Great design for great people';
 
 // IDs stay the same across languages so deep links survive a language change.
 export const expertiseIds = ['branding', 'graphic-design', 'web', 'motion', 'content'];

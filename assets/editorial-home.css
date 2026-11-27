@@ -77,7 +77,7 @@
 }
 .about-backdrop :is(img, video) { opacity: 0; }
 .about-backdrop.is-ready :is(img, video) { opacity: 0.85; }
-:is(.hero-backdrop, .expertise-backdrop) img { opacity: 0.85; }
+.hero-backdrop :is(img, video), .expertise-backdrop img { opacity: 0.85; }
 @media (prefers-reduced-motion: no-preference) {
   .word-backdrop-enter-active, .word-backdrop-leave-active { transition: opacity 180ms ease; }
   .backdrop-crossfade.word-backdrop-leave-active,
@@ -277,8 +277,22 @@
   padding-block: clamp(0.75rem, 3svh, 1.5rem);
 }
 .editorial--mobile .text-panel { min-width: 0; }
-.editorial--mobile .hero-location { margin-top: 0.75rem; }
-.editorial--mobile .hero-copy p,
+.editorial--mobile .hero-inner {
+  width: min(var(--panel-preferred-width), calc(100% - 2 * var(--panel-edge)));
+  align-content: safe end;
+  padding-block: 0;
+}
+.editorial--mobile .hero-panel {
+  width: 100%;
+  gap: 0.3rem;
+  padding: 0.65rem 0.8rem;
+}
+.editorial--mobile .hero-copy { width: 100%; }
+.editorial--mobile .hero-description { display: none; }
+.editorial--mobile .hero-copy .hero-location { margin-top: 0.15rem; }
+.editorial--mobile .hero-copy p { text-align: center; text-align-last: auto; }
+.editorial--mobile .hero-copy .actions { gap: 0.35rem; margin-top: 0.45rem; }
+.editorial--mobile .hero-copy .link-button { gap: 0.4rem; padding-inline: 0.65rem; }
 .editorial.editorial--mobile .prose,
 .editorial--mobile .text-panel :is(.expertise-content, .collaborations) p { text-align: start; }
 .editorial--mobile .collaborations { margin-top: 0.75rem; }

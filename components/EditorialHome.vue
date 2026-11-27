@@ -27,8 +27,8 @@
           'backdrop-crossfade': active !== 3 || isMobile,
         }"
         aria-hidden="true">
-        <video v-if="previewVideo" :src="previewBackground" autoplay muted loop playsinline
-          @playing="markAboutPreviewReady"></video>
+        <video v-if="previewVideo" :src="previewBackground" :poster="heroVideo ? mobileHeroPoster : undefined"
+          autoplay muted loop playsinline @playing="markAboutPreviewReady" @error="onBackdropVideoError"></video>
         <img v-else :src="previewBackground" alt="" decoding="async" @load="markAboutPreviewReady">
       </div>
     </Transition>
@@ -48,7 +48,7 @@
             <h1 id="hero-title" lang="en" tabindex="-1" data-reveal>{{ headline }}</h1>
             <div class="hero-copy">
               <p data-reveal>{{ copy.hero.role }}</p>
-              <p data-reveal>{{ copy.hero.text }}</p>
+              <p class="hero-description" data-reveal>{{ copy.hero.text }}</p>
               <p v-if="isMobile" class="hero-location">{{ copy.hero.location }}</p>
               <div class="actions" data-reveal>
                 <a class="link-button" href="#about" @click.prevent="select(1, true)">
@@ -215,9 +215,17 @@ const previewHighlight = computed(() => {
   if (sections[active.value] === 'approach') return approachBackground.value;
   return null;
 });
+const allowVideo = ref(false);
+const heroVideoFailed = ref(false);
+const mobileHeroPoster = '/images/slider/mobile/keyboard.jpg';
+const mobileHeroVideo = '/videos/vince.mp4';
+const heroVideo = computed(() => active.value === 0 && isMobile.value && allowVideo.value && !heroVideoFailed.value);
 const previewBackground = computed(() => {
   const section = sections[active.value];
-  if (section === 'hero') return '/images/slider/keyboard.jpg';
+  if (section === 'hero') {
+    if (heroVideo.value) return mobileHeroVideo;
+    return isMobile.value ? mobileHeroPoster : '/images/slider/keyboard.jpg';
+  }
   if (previewHighlight.value) return previewHighlight.value.video ?? previewHighlight.value.image;
   const expertise = isMobile.value ? openExpertise.value : hoveredExpertise.value;
   if (section === 'expertise' && expertise) {
@@ -229,8 +237,7 @@ const previewBackground = computed(() => {
   }
   return null;
 });
-const previewVideo = computed(() => Boolean(previewHighlight.value?.video));
-const allowVideo = ref(false);
+const previewVideo = computed(() => heroVideo.value || Boolean(previewHighlight.value?.video));
 const showPreviewVideo = computed(() => previewVideo.value && allowVideo.value);
 const readyAboutSource = ref(null);
 const aboutPreviewReady = computed(() => active.value === 1 && readyAboutSource.value !== null &&
@@ -240,6 +247,10 @@ watch([previewBackground, showPreviewVideo], () => { readyAboutSource.value = nu
 function markAboutPreviewReady(event) {
   const source = event.currentTarget.getAttribute('src');
   if (active.value === 1 && source === previewBackground.value) readyAboutSource.value = source;
+}
+
+function onBackdropVideoError(event) {
+  if (event.currentTarget.getAttribute('src') === mobileHeroVideo) heroVideoFailed.value = true;
 }
 let wheelTimer;
 let wheelMode;
