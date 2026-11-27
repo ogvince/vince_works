@@ -53,16 +53,30 @@ function previewFocus(index, event) {
   cursor: pointer;
 }
 .pager-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border: 1px solid var(--dot-paper);
-  border-radius: 99px;
-  background: #000;
-  box-shadow: 0 0 0 2px #000;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 1px #000);
 }
-[aria-current="step"] .pager-dot {
-  height: min(22px, 80%);
+.pager-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: var(--dot-paper);
+  opacity: 0;
+  transform: scale(0.5);
+}
+[aria-current="step"] .pager-dot::after {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pager-dot::after {
+    transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 .section-dots button:focus-visible {
   outline: 2px solid var(--dot-paper);
@@ -73,10 +87,10 @@ function previewFocus(index, event) {
   position: absolute;
   right: 100%;
   padding: 0.4rem 0.65rem;
-  border-radius: 5px;
+  border-radius: var(--panel-radius);
   background: var(--dot-paper);
   color: #111;
-  font: 500 0.8125rem / 1.2 'Lausanne 500', sans-serif;
+  font: 500 var(--type-meta, 0.8125rem) / 1.2 'Lausanne 500', sans-serif;
   white-space: nowrap;
   pointer-events: none;
 }

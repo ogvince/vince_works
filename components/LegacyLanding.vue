@@ -1,5 +1,6 @@
 <template>
-  <main class="ascii-home" aria-label="vince.works">
+  <main class="legal-page" aria-label="vince.works">
+    <BackdropGrid />
     <LegalContent :locale="locale" />
   </main>
 </template>
@@ -9,13 +10,15 @@ defineProps({ locale: { type: String, default: 'en' } });
 </script>
 
 <style scoped>
-.ascii-home {
-  --content-overlay: rgb(0 0 0 / 78%);
+.legal-page {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--viewport-height);
   overflow: hidden;
-  background: #000 url('~/assets/ascii-still.svg') center / cover no-repeat;
+  background: #000;
+}
+:global(html:has(.legal-page)), :global(body:has(.legal-page)) {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 </style>

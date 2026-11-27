@@ -13,27 +13,27 @@ defineProps({ labelledby: { type: String, required: true } });
   /* Golden-ratio scale; half steps keep the secondary text comfortably readable. */
   --text-base: clamp(15px, 1.2vw, 17px);
   --text-title: calc(var(--text-base) * 1.618);
-  --text-lead: calc(var(--text-base) * 1.272);
   --text-small: calc(var(--text-base) / 1.272);
   position: absolute;
-  inset: 0;
+  inset: var(--screen-top) var(--safe-right) var(--screen-bottom) var(--safe-left);
   z-index: 1;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 110px 24px calc(100px + env(safe-area-inset-bottom));
-  scroll-padding-top: 100px;
+  overscroll-behavior: none;
+  padding: clamp(16px, 3vh, 32px) clamp(20px, 5vw, 48px);
+  scroll-padding-block: 16px;
   color: #fff;
-  background: var(--content-overlay);
   font-family: 'Lausanne 300', sans-serif;
   font-weight: 300;
   font-size: var(--text-base);
   line-height: 1.618;
-  scrollbar-color: #f2f2f2 #161616;
 }
 .content-inner {
+  flex: none;
   width: 100%;
   max-width: 600px;
-  margin: 0 auto;
+  margin: auto;
 }
 .content-panel:focus-visible {
   outline: 1px solid #fff;
@@ -73,27 +73,20 @@ defineProps({ labelledby: { type: String, required: true } });
   hyphens: auto;
   -webkit-hyphens: auto;
 }
-.content-inner :deep(a) {
+.content-inner :deep(a:not(.link-button)) {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
-.content-inner :deep(a:hover) { text-decoration-thickness: 2px; }
-.content-inner :deep(a:focus-visible) {
+.content-inner :deep(a:not(.link-button):hover) { text-decoration-thickness: 2px; }
+.content-inner :deep(a:not(.link-button):focus-visible) {
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
 .content-inner :deep(.back-home) {
-  display: inline-block;
-  padding: 12px 0;
-  font-family: 'Lausanne 500', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-@media (max-width: 700px) {
-  .content-panel {
-    padding: 100px 20px calc(90px + env(safe-area-inset-bottom));
-  }
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
 }
 </style>

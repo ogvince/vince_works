@@ -30,32 +30,40 @@
     </div>
 
     <button type="button" @click="toggleMenu" class="menu-icon header-control" id="vince_works-menu" aria-label="Menu" :aria-expanded="menuOpen">
-      <img v-if="!menuOpen" src="/images/svg/burger.svg" id="burger" alt="" />
-      <img v-else src="/images/svg/cross.svg" id="cross" alt="" />
+      <img src="/images/svg/burger.svg" id="burger" alt="" />
+      <img src="/images/svg/cross.svg" id="cross" alt="" />
     </button>
 
     <button type="button" @click="toggleMail" class="header-control" id="vince_works-mail" aria-label="Contact" :aria-expanded="mailOpen">
       <img src="/images/svg/mail.svg" id="mail" alt="" />
     </button>
 
-    <div v-if="menuOpen" class="overlay-menu" @click="closeAll">
-      <NuxtLink :to="french ? '/fr/projects' : '/projects'">{{ french ? 'Projets' : 'Work' }}</NuxtLink>
-    </div>
-    <div v-if="menuOpen" class="overlay-menu overlay-menu--lower" @click="closeAll">
-      <NuxtLink :to="homePath + '#about'">{{ french ? 'À propos' : 'About' }}</NuxtLink>
-    </div>
-    <div v-if="menuOpen" class="overlay-menu overlay-menu--languages" role="group" :aria-label="french ? 'Langue' : 'Language'">
-      <NuxtLink v-for="language in languages" :key="language"
-        :to="{ path: languagePath(language), query: route.query, hash: route.hash }"
-        :lang="language" :hreflang="language" :aria-current="language === locale ? 'true' : undefined"
-        @click="closeAll">
-        {{ language.toUpperCase() }}
-      </NuxtLink>
-    </div>
+    <Transition name="header-fade">
+      <div v-show="menuOpen" :inert="!menuOpen" class="overlay-menu" @click="closeAll">
+        <NuxtLink :to="homePath + '#about'">{{ french ? 'À propos' : 'About' }}</NuxtLink>
+      </div>
+    </Transition>
+    <Transition name="header-fade">
+      <div v-show="menuOpen" :inert="!menuOpen" class="overlay-menu overlay-menu--lower" @click="closeAll">
+        <NuxtLink :to="french ? '/fr/projects' : '/projects'">{{ french ? 'Projets' : 'Work' }}</NuxtLink>
+      </div>
+    </Transition>
+    <Transition name="header-fade">
+      <div v-show="menuOpen" :inert="!menuOpen" class="overlay-menu overlay-menu--languages" role="group" :aria-label="french ? 'Langue' : 'Language'">
+        <NuxtLink v-for="language in languages" :key="language"
+          :to="{ path: languagePath(language), query: route.query, hash: route.hash }"
+          :lang="language" :hreflang="language" :aria-current="language === locale ? 'true' : undefined"
+          @click="closeAll">
+          {{ language.toUpperCase() }}
+        </NuxtLink>
+      </div>
+    </Transition>
 
-    <div v-if="mailOpen" class="overlay-menu" @click="closeAll">
-      <a href="mailto:hello@vince.works">hello@vince.works ↗</a>
-    </div>
+    <Transition name="header-fade">
+      <div v-show="mailOpen" :inert="!mailOpen" class="overlay-menu">
+        <EmailCopy :locale="locale" tile />
+      </div>
+    </Transition>
   </header>
 </template>
 
@@ -70,8 +78,8 @@ const route = useRoute();
 const languages = ['fr', 'en'];
 const languagePath = (language) => {
   const prefix = language === 'fr' ? '/fr' : '';
-  const isProjects = /\/projects\/?$/.test(route.path);
-  return isProjects ? prefix + '/projects' : prefix || '/';
+  const path = route.path.replace(/^\/fr(?=\/|$)/, '');
+  return /^\/projects(?:\/|$)/.test(path) ? prefix + path : prefix || '/';
 };
 const headerElement = ref(null);
 
@@ -122,27 +130,32 @@ onBeforeUnmount(() => {
 }
 
 .legacy-header :focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid #000;
   outline-offset: 3px;
 }
 
 .legacy-header {
+  --menu-row-height: clamp(44px, (var(--viewport-height) - var(--screen-top) - var(--panel-bottom) - 56px) / 2, var(--panel-height));
   position: fixed;
-  top: 10px;
-  left: calc(50vw - 220px);
+  top: var(--panel-top);
+  left: var(--panel-left);
+  right: var(--panel-right);
+  margin-inline: auto;
   z-index: 1000;
   display: block;
-  width: 440px;
-  height: 60px;
-  background: #161616;
+  width: var(--panel-width);
+  height: var(--panel-height);
+  background: var(--panel-paper);
+  color: #000;
   border-radius: var(--panel-radius);
 }
 
 #vince_works-logo {
   position: absolute;
   top: 15%;
-  left: calc(50% - 100px);
-  width: 200px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(200px, calc(100% - 120px));
   height: 70%;
   cursor: pointer;
 
@@ -151,7 +164,7 @@ onBeforeUnmount(() => {
     height: 100%;
 
     path {
-      fill: #f2f2f2;
+      fill: currentColor;
     }
   }
 }
@@ -160,15 +173,30 @@ onBeforeUnmount(() => {
   left: 10px;
   height: 100%;
   width: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  display: grid;
+  place-items: center start;
 
   #burger,
   #cross {
+    grid-area: 1 / 1;
     width: 30px;
     height: 30px;
+    filter: brightness(0);
   }
+
+  #cross,
+  &[aria-expanded="true"] #burger { opacity: 0; }
+
+  &[aria-expanded="true"] #cross { opacity: 1; }
+}
+
+.header-fade-enter-from,
+.header-fade-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-fade-enter-active { transition: opacity 260ms ease-out; }
+  .header-fade-leave-active { transition: opacity 180ms ease-in; }
+  #vince_works-menu img { transition: opacity 220ms ease-in-out; }
 }
 
 #vince_works-mail {
@@ -184,6 +212,7 @@ onBeforeUnmount(() => {
   #mail {
     width: 33px;
     height: 33px;
+    filter: brightness(0);
   }
 }
 
@@ -198,17 +227,19 @@ onBeforeUnmount(() => {
     height: 30px;
 
     path {
-      fill: #f2f2f2 !important;
+      fill: currentColor;
     }
   }
 }
 
 .overlay-menu {
   position: fixed;
-  top: 80px;
-  left: calc(50vw - 220px);
-  width: 440px;
-  height: var(--panel-height);
+  top: var(--screen-top);
+  left: var(--panel-left);
+  right: var(--panel-right);
+  margin-inline: auto;
+  width: var(--panel-width);
+  height: var(--menu-row-height);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -219,17 +250,15 @@ onBeforeUnmount(() => {
     width:100%;
     height:100%;
     text-align: center;
-    line-height: var(--panel-height);
+    line-height: var(--menu-row-height);
   }
   &--lower {
-    top: 150px;
+    top: calc(var(--screen-top) + var(--menu-row-height) + var(--panel-edge));
   }
   &.overlay-menu--languages {
-    top: 220px;
-    left: 50%;
-    width: 132px;
+    top: calc(var(--screen-top) + 2 * (var(--menu-row-height) + var(--panel-edge)));
+    width: min(132px, var(--panel-width));
     height: 36px;
-    transform: translateX(-50%);
     font-size: 0.8125rem;
 
     a {
@@ -257,26 +286,6 @@ onBeforeUnmount(() => {
 
 #circle-logo {
   display: none;
-}
-
-@media screen and (max-width: 700px) {
-  .legacy-header {
-    top: 10px;
-    left: 10px;
-    width: calc(100vw - 20px);
-    height: 60px;
-    background: black;
-  }
-
-  .overlay-menu {
-    top: 80px;
-    left: 10px;
-    width: calc(100vw - 20px);
-
-    &--lower {
-      top: 150px;
-    }
-  }
 }
 
 @media screen and (max-width: 320px) {

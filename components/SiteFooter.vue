@@ -20,7 +20,7 @@ const legal = computed(() => props.locale === 'fr' ? 'Mentions légales' : 'Lega
   z-index: 20;
   display: flex;
   justify-content: center;
-  padding: 12px 56px calc(8px + env(safe-area-inset-bottom));
+  padding: 12px calc(56px + var(--safe-right)) calc(var(--panel-bottom) - 2px) calc(56px + var(--safe-left));
   background: linear-gradient(transparent, rgb(0 0 0 / 85%));
   pointer-events: none;
 }

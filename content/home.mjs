@@ -5,6 +5,28 @@ export const headline = 'Beyond a single medium.';
 
 // IDs stay the same across languages so deep links survive a language change.
 export const expertiseIds = ['branding', 'graphic-design', 'web', 'motion', 'content'];
+export const expertiseBackgrounds = {
+  branding: '/images/slider/DAVISUALS.jpg',
+  'graphic-design': '/images/slider/screen-print.jpg',
+  web: '/images/slider/code.jpg',
+  motion: '/images/slider/pc.jpg',
+  content: '/images/slider/content.jpg',
+};
+
+export const collaborationLogos = [
+  { name: 'Stellantis', file: 'stellantis.svg' },
+  { name: 'Peugeot', file: 'peugeot.svg' },
+  { name: 'Applecore' },
+  { name: 'Free2move', file: 'free2move.svg' },
+  { name: 'EDF', file: 'edf.svg' },
+  { name: 'Mad&Women' },
+  { name: 'Citroën', file: 'citroen.svg' },
+  { name: 'FACEIT', file: 'faceit.png' },
+  { name: 'Crédit Mutuel', file: 'credit-mutuel.svg' },
+  { name: 'Nema Prod' },
+  { name: 'MaMA Music & Convention', file: 'mama.svg' },
+  { name: 'Locadélice', file: 'locadelice.svg' },
+];
 
 export const collaborationProfiles = [
   { name: '@mamafestival', url: 'https://www.instagram.com/mamamusicandconvention/' },
@@ -27,26 +49,28 @@ export const home = {
       nav: 'Main navigation', languages: 'Language', index: 'Index / About', work: 'Work',
       contact: 'Contact', skip: 'Skip to content', legal: 'Legal notice', top: 'Back to top',
       sections: 'Sections', home: 'Home',
+      previousSection: 'Previous section', nextSection: 'Next section',
       copyEmail: 'Copy email address', emailCopied: 'Copied', copyError: 'Copy unavailable. Select the address to copy it manually.',
       social: 'Collaborations on Instagram',
     },
     hero: {
       role: 'Art direction & multidisciplinary design.',
       text: 'A creative approach driven by visual culture, curiosity and the interplay between disciplines.',
+      work: 'Selected work',
       location: 'Based in France — Available worldwide.',
       expertise: 'Explore my expertise', contact: 'Get in touch',
     },
     about: {
-      label: 'About', title: 'At the intersection of disciplines.',
+      label: 'About', title: 'From one form to another',
       highlights: [
-        { term: 'multidisciplinary', image: '/images/slider/artisan.jpg' },
-        { term: 'creative practices', image: '/images/expertise/motion.jpg' },
-        { term: 'alternative cultures', image: '/images/slider/colors.jpg' },
+        { term: 'in motion', video: '/videos/mouvement.mp4', mobileDefault: true },
+        { term: 'early experiments', image: '/images/slider/frames.jpg' },
+        { term: 'alternative cultures', image: '/images/slider/saigon-bike.jpg' },
       ],
       paragraphs: [
-        "I'm an art director and multidisciplinary designer working at the intersection of graphic design, technology, imagery and contemporary culture.",
-        "After several years in digital agencies, I've developed a cross-disciplinary approach to design, where different creative practices complement, influence and expand one another.",
-        'Drawing inspiration from music, art, design and alternative cultures, I approach each project with curiosity, creative sensitivity and a willingness to explore new directions.',
+        'I’m an art director and designer. I create visual identities and images that take shape in print, on the web or in motion.',
+        'Several years in digital agencies taught me how to carry an idea from early experiments through to production. I like moving from a typographic composition to a web prototype or a 3D form to see what an idea can become.',
+        'Music, art and alternative cultures shape the way I see. I love how a record sleeve, a poster or a zine can give shape to a sound or capture the spirit of a scene.',
       ],
     },
     expertise: {
@@ -85,7 +109,7 @@ export const home = {
       label: 'Approach', title: 'Propose. Explore. Create.',
       highlights: [
         { term: 'creative thinking', image: '/images/slider/frames.jpg' },
-        { term: 'visual worlds', image: '/images/slider/screen-print.jpg' },
+        { term: 'visual worlds', image: '/images/slider/screen-print.jpg', mobileDefault: true },
         { term: 'quality of execution', image: '/images/expertise/graphic-design.jpg' },
       ],
       paragraphs: [
@@ -96,6 +120,10 @@ export const home = {
     },
     collaborations: {
       label: 'Collaborations', title: 'Good ideas grow through collaboration.',
+      marquee: {
+        caption: 'Agency projects & independent collaborations',
+        logos: 'Selected references', pause: 'Pause logo scroll', resume: 'Resume logo scroll',
+      },
       intro: 'I value collaborations built on dialogue, trust and the desire to create something distinctive. I work with brands, businesses, artists, agencies and cultural organisations on both individual projects and long-term partnerships.',
       models: [
         { title: 'Project-based collaborations', text: 'From the conception of an identity to the creation of a complete experience.' },
@@ -119,27 +147,29 @@ export const home = {
     ui: {
       nav: 'Navigation principale', languages: 'Langue', index: 'Index / À propos', work: 'Projets',
       contact: 'Contact', skip: 'Aller au contenu', legal: 'Mentions légales', top: 'Retour en haut',
-      sections: 'Sections', home: 'Accueil',
+      sections: 'Sections', home: 'Intro',
+      previousSection: 'Section précédente', nextSection: 'Section suivante',
       copyEmail: 'Copier l’adresse', emailCopied: 'Copié', copyError: 'Copie indisponible. Sélectionne l’adresse pour la copier.',
       social: 'Collaborations sur Instagram',
     },
     hero: {
       role: 'Direction artistique & design multidisciplinaire.',
       text: 'Une approche créative nourrie par la culture visuelle, la curiosité et la rencontre des disciplines.',
+      work: 'Projets choisis',
       location: "Basé en France — Disponible à l'international.",
       expertise: 'Découvrir mes expertises', contact: 'Me contacter',
     },
     about: {
-      label: 'À propos', title: 'À la croisée des disciplines.',
+      label: 'À propos', title: 'D’une forme à l’autre',
       highlights: [
-        { term: 'multidisciplinaire', image: '/images/slider/artisan.jpg' },
-        { term: 'approche transversale', image: '/images/expertise/motion.jpg' },
-        { term: 'cultures alternatives', image: '/images/slider/colors.jpg' },
+        { term: 'en mouvement', video: '/videos/mouvement.mp4', mobileDefault: true },
+        { term: 'premiers essais', image: '/images/slider/frames.jpg' },
+        { term: 'cultures alternatives', image: '/images/slider/saigon-bike.jpg' },
       ],
       paragraphs: [
-        "Je suis directeur artistique et designer multidisciplinaire. Mon travail se situe à la rencontre du graphisme, de la technologie, de l'image et de la culture contemporaine.",
-        "Après plusieurs années en agence digitale, j'ai développé une approche transversale de la création, où les disciplines se complètent, s'influencent et ouvrent de nouvelles possibilités.",
-        "Nourri par la musique, l'art, le design et les cultures alternatives, j'aborde chaque projet avec curiosité, sensibilité et une volonté constante d'explorer de nouvelles pistes.",
+        'Je suis directeur artistique et designer. Je crée des identités visuelles et des images qui prennent forme sur papier, sur le web ou en mouvement.',
+        'Plusieurs années en agence digitale m’ont appris à garder le fil d’une idée, des premiers essais à la production. J’aime passer d’une composition typographique à un prototype web ou à un volume 3D pour voir ce qu’une idée peut devenir.',
+        'La musique, l’art et les cultures alternatives nourrissent mon regard. J’aime la façon dont une pochette, une affiche ou un fanzine peut donner une forme à un son ou raconter une scène.',
       ],
     },
     expertise: {
@@ -178,7 +208,7 @@ export const home = {
       label: 'Approche', title: 'Proposer. Explorer. Concrétiser.',
       highlights: [
         { term: 'proposition créative', image: '/images/slider/frames.jpg' },
-        { term: 'univers cohérents', image: '/images/slider/screen-print.jpg' },
+        { term: 'univers cohérents', image: '/images/slider/screen-print.jpg', mobileDefault: true },
         { term: "qualité d'exécution", image: '/images/expertise/graphic-design.jpg' },
       ],
       paragraphs: [
@@ -189,6 +219,10 @@ export const home = {
     },
     collaborations: {
       label: 'Collaborations', title: 'Des rencontres aux projets.',
+      marquee: {
+        caption: 'Projets en agence & collaborations indépendantes',
+        logos: 'Références sélectionnées', pause: 'Mettre le défilement en pause', resume: 'Reprendre le défilement',
+      },
       intro: "J'apprécie les collaborations fondées sur l'échange, la confiance et l'envie de construire quelque chose de singulier. J'interviens auprès de marques, d'entreprises, d'artistes, d'agences et d'acteurs culturels, aussi bien sur des projets ponctuels que dans la durée.",
       models: [
         { title: 'Projets sur mesure', text: "De la conception d'une identité à la réalisation d'une expérience complète." },

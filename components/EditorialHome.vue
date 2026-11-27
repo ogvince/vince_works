@@ -1,29 +1,62 @@
 <template>
-  <div id="top" ref="landing" class="editorial" :class="{ 'is-contact': active === 5 }" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @touchcancel="touchStart = null">
+  <div id="top" ref="landing" class="editorial" :class="{ 'editorial--mobile': isMobile }"
+    @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @touchcancel="touchStart = null">
     <a class="skip-link" href="#main">{{ copy.ui.skip }}</a>
 
-    <p v-if="active !== 5" class="site-cartouche section-caption">{{ sectionNumber }} <span>{{ sectionLabel }}</span></p>
+    <SlideCartouche :label="copy.ui.sections" :previous-label="copy.ui.previousSection" :next-label="copy.ui.nextSection"
+      :previous-disabled="active === 0" :next-disabled="active === sections.length - 1" @step="select(active + $event)">
+      <footer v-if="active === sections.length - 1" id="footer" class="slide-caption-text editorial-footer" :aria-label="copy.footer">
+        <strong>{{ sectionLabel }}</strong>
+        <span>© {{ year }} — vince.works · <NuxtLink :to="{ path: paths[locale], query: { view: 'legal' } }">{{ copy.ui.legal }}</NuxtLink></span>
+      </footer>
+      <div v-else class="slide-caption-text">
+        <strong>{{ sectionLabel }}</strong>
+        <span class="section-position" :title="sectionPosition">{{ sectionPosition }}</span>
+      </div>
+    </SlideCartouche>
 
-    <div v-if="sectionBackground" class="section-backdrop" aria-hidden="true">
-      <img :src="sectionBackground" alt="" decoding="async">
-    </div>
     <Transition name="word-backdrop">
-      <div v-if="wordBackground" class="section-backdrop word-backdrop" aria-hidden="true">
-        <img :src="wordBackground" alt="" decoding="async">
+      <div v-if="previewBackground && (!previewVideo || showPreviewVideo)"
+        :key="active === 3 ? active : previewBackground"
+        class="section-backdrop word-backdrop"
+        :class="{
+          'hero-backdrop': active === 0,
+          'about-backdrop': active === 1,
+          'expertise-backdrop': active === 2,
+          'is-ready': aboutPreviewReady,
+          'backdrop-crossfade': active !== 3 || isMobile,
+        }"
+        aria-hidden="true">
+        <video v-if="previewVideo" :src="previewBackground" autoplay muted loop playsinline
+          @playing="markAboutPreviewReady"></video>
+        <img v-else :src="previewBackground" alt="" decoding="async" @load="markAboutPreviewReady">
       </div>
     </Transition>
+    <BackdropGrid v-if="active !== 0" :panel="activePanel" :guides="active === 2 || active === 3 || active === 5"
+      :class="{
+        'backdrop-grid--about': active === 1,
+        'backdrop-grid--expertise': active === 2,
+        'backdrop-grid--approach': isMobile && active === 3,
+        'backdrop-grid--collaborations': active === 4,
+        'backdrop-grid--hidden': aboutPreviewReady || ((active === 2 || active === 4 || (isMobile && active === 3)) && previewBackground),
+      }" />
 
     <main id="main" tabindex="-1">
       <section id="hero" v-show="active === 0" class="hero home-screen" aria-labelledby="hero-title">
-        <div class="hero-ascii" aria-hidden="true"></div>
         <div class="shell hero-inner">
-          <h1 id="hero-title" lang="en" tabindex="-1">{{ headline }}</h1>
-          <div class="hero-bottom">
+          <div class="hero-panel text-panel">
+            <h1 id="hero-title" lang="en" tabindex="-1" data-reveal>{{ headline }}</h1>
             <div class="hero-copy">
-              <p class="hero-role">{{ copy.hero.role }}</p>
-              <p>{{ copy.hero.text }}</p>
-              <div class="actions">
-                <a class="button button-primary" href="#about" @click.prevent="select(1, true)">{{ copy.about.label }}</a>
+              <p data-reveal>{{ copy.hero.role }}</p>
+              <p data-reveal>{{ copy.hero.text }}</p>
+              <p v-if="isMobile" class="hero-location">{{ copy.hero.location }}</p>
+              <div class="actions" data-reveal>
+                <a class="link-button" href="#about" @click.prevent="select(1, true)">
+                  {{ copy.about.label }} <span class="link-button-arrow" aria-hidden="true">↗</span>
+                </a>
+                <NuxtLink class="link-button" :to="locale === 'fr' ? '/fr/projects' : '/projects'">
+                  {{ copy.hero.work }} <span class="link-button-arrow" aria-hidden="true">↗</span>
+                </NuxtLink>
               </div>
             </div>
           </div>
@@ -31,20 +64,21 @@
       </section>
 
       <section id="about" v-show="active === 1" class="shell editorial-section home-screen" aria-labelledby="about-heading">
-        <div class="section-content">
-          <h2 id="about-heading" tabindex="-1">{{ copy.about.title }}</h2>
+        <div class="section-content reading-column text-panel">
+          <h2 id="about-heading" tabindex="-1" data-reveal>{{ copy.about.title }}</h2>
           <BackdropProse class="prose" :paragraphs="copy.about.paragraphs" :highlights="copy.about.highlights"
-            :active="active === 1" @preview="aboutBackground = $event" />
+            :active="active === 1" :tap-mode="isMobile" @preview="aboutBackground = $event" />
         </div>
       </section>
 
-      <section id="expertise" v-show="active === 2" class="shell editorial-section home-screen" aria-labelledby="expertise-heading">
-        <div class="section-content">
-          <h2 id="expertise-heading" tabindex="-1">{{ copy.expertise.title }}</h2>
-          <p class="prose">{{ copy.expertise.intro }}</p>
-          <div class="expertise-list">
+      <section id="expertise" v-show="active === 2" ref="expertiseScreen"
+        class="shell editorial-section home-screen expertise-screen" aria-labelledby="expertise-heading">
+        <div class="section-content text-panel">
+          <h2 id="expertise-heading" tabindex="-1" data-reveal>{{ copy.expertise.title }}</h2>
+          <p class="prose" data-reveal>{{ copy.expertise.intro }}</p>
+          <div class="expertise-list" data-reveal>
             <details v-for="(id, index) in expertiseIds" :id="id" :key="id" name="home-expertise" class="expertise-row"
-              @toggle="onExpertiseToggle(id, $event)">
+              @pointerenter="previewExpertise(id, $event)" @pointerleave="hoveredExpertise = null" @toggle="syncOpenExpertise">
               <summary>
                 <span class="row-index" aria-hidden="true">{{ number(index) }}</span>
                 <h3>{{ copy.expertise.categories[id].title }}</h3>
@@ -63,93 +97,61 @@
       </section>
 
       <section id="approach" v-show="active === 3" class="shell editorial-section home-screen" aria-labelledby="approach-heading">
-        <div class="section-content">
-          <h2 id="approach-heading" tabindex="-1">{{ copy.approach.title }}</h2>
+        <div class="section-content reading-column text-panel">
+          <h2 id="approach-heading" tabindex="-1" data-reveal>{{ copy.approach.title }}</h2>
           <BackdropProse class="prose" :paragraphs="copy.approach.paragraphs" :highlights="copy.approach.highlights"
-            :active="active === 3" @preview="approachBackground = $event" />
+            :active="active === 3" :tap-mode="isMobile" @preview="approachBackground = $event" />
         </div>
       </section>
 
       <section id="collaborations" v-show="active === 4" class="shell editorial-section home-screen" aria-labelledby="collaborations-heading">
-        <div class="section-content">
-          <h2 id="collaborations-heading" tabindex="-1">{{ copy.collaborations.title }}</h2>
-          <p class="prose">{{ copy.collaborations.intro }}</p>
+        <div class="section-content text-panel">
+          <h2 id="collaborations-heading" tabindex="-1" data-reveal>{{ copy.collaborations.title }}</h2>
+          <p class="prose" data-reveal>{{ copy.collaborations.intro }}</p>
           <ol class="collaborations">
-            <li v-for="(model, index) in copy.collaborations.models" :key="index"
-              tabindex="0"
-              @pointerenter="selectedCollaboration = index"
-              @pointerdown="selectedCollaboration = index"
-              @focus="selectedCollaboration = index">
+            <li v-for="(model, index) in copy.collaborations.models" :key="index" data-reveal
+              @pointerenter="previewCollaboration(index, $event)"
+              @pointerleave="previewCollaboration(null, $event)">
               <span class="row-index" aria-hidden="true">{{ number(index) }}</span>
               <div>
-                <h3>{{ model.title }}</h3>
+                <h3><button type="button" class="collaboration-preview" :aria-pressed="pinnedCollaboration === index"
+                  @focus="focusCollaboration(index, $event)" @blur="focusedCollaboration = null"
+                  @click="pinnedCollaboration = pinnedCollaboration === index ? null : index">{{ model.title }}</button></h3>
                 <p>{{ model.text }}</p>
               </div>
             </li>
           </ol>
+          <CollaborationMarquee :labels="copy.collaborations.marquee" data-reveal />
         </div>
       </section>
 
-      <div v-show="active === 5" class="shell home-screen contact-screen">
-        <section id="contact" class="editorial-section contact-section" aria-labelledby="contact-heading">
-          <div class="section-content">
-            <h2 id="contact-heading" lang="en" tabindex="-1">{{ copy.contact.title }}</h2>
-            <div class="prose">
-              <p>{{ copy.contact.intro }}</p>
-              <p>{{ copy.contact.availability }}</p>
-            </div>
-            <div class="actions">
-              <a class="email-link" :href="mailto">{{ email }}</a>
-              <button class="copy-email" type="button"
-                :aria-label="copyStatus === 'copied' ? copy.ui.emailCopied : copy.ui.copyEmail"
-                :title="copyStatus === 'copied' ? copy.ui.emailCopied : copy.ui.copyEmail" @click="copyEmail">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path v-if="copyStatus === 'copied'" d="m5 12 4 4L19 6" />
-                  <template v-else>
-                    <rect x="8" y="8" width="12" height="12" rx="1" />
-                    <path d="M15 8V4H4v11h4" />
-                  </template>
-                </svg>
-              </button>
-            </div>
-            <p class="copy-feedback" :class="{ 'is-visible': copyStatus === 'error' }" role="status">
-              {{ copyStatus === 'error' ? copy.ui.copyError : copyStatus === 'copied' ? copy.ui.emailCopied : '' }}
-            </p>
+      <section id="contact" v-show="active === 5" class="shell editorial-section home-screen" aria-labelledby="contact-heading">
+        <div class="section-content text-panel">
+          <h2 id="contact-heading" lang="en" tabindex="-1" data-reveal>{{ copy.contact.title }}</h2>
+          <div class="prose">
+            <p data-reveal>{{ copy.contact.intro }}</p>
+            <p data-reveal>{{ copy.contact.availability }}</p>
           </div>
-        </section>
-        <footer id="footer" class="editorial-footer" :aria-label="copy.footer">
-          <p class="footer-signature" lang="en">{{ signature }}</p>
-          <div class="footer-meta">
-            <span>© {{ year }} — vince.works</span>
-            <span>{{ copy.hero.location }}</span>
-            <a :href="mailto">{{ email }}</a>
-            <NuxtLink :to="{ path: paths[locale], query: { view: 'legal' } }">{{ copy.ui.legal }}</NuxtLink>
+          <div class="actions" data-reveal>
+            <EmailCopy :locale="locale" />
           </div>
-          <details class="footer-social">
-            <summary>{{ copy.ui.social }}</summary>
-            <ul>
-              <li v-for="profile in collaborationProfiles" :key="profile.url"><a :href="profile.url">{{ profile.name }}</a></li>
-            </ul>
-          </details>
-        </footer>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <SectionDots :label="copy.ui.sections" :items="sectionDots" :active="active"
-      @preview="previewedSection = $event" @select="selectFromDots" />
   </div>
 </template>
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { collaborationProfiles, email, expertiseIds, headline, home, signature, siteUrl } from '~/content/home.mjs';
+import { gsap } from 'gsap/dist/gsap.js';
+import { email, expertiseBackgrounds, expertiseIds, headline, home, siteUrl } from '~/content/home.mjs';
 
 const props = defineProps({ locale: { type: String, required: true } });
 const languages = ['fr', 'en'];
 const paths = { en: '/', fr: '/fr' };
 const copy = computed(() => home[props.locale]);
 const canonical = computed(() => siteUrl + paths[props.locale]);
-const mailto = 'mailto:' + email;
 const year = useState('copyright-year', () => new Date().getUTCFullYear());
 const number = index => String(index + 1).padStart(2, '0');
 
@@ -188,76 +190,85 @@ useHead(() => ({
 }));
 
 const landing = ref(null);
+const expertiseScreen = ref(null);
 const route = useRoute();
 const router = useRouter();
 const sections = ['hero', 'about', 'expertise', 'approach', 'collaborations', 'contact'];
-const sectionDots = computed(() => sections.map((id, index) => ({
-  id, label: index === 0 ? copy.value.ui.home : copy.value[id].label,
-})));
 const active = ref(0);
+const isMobile = ref(false);
+const sectionLabel = computed(() => active.value === 0 ? copy.value.ui.home : copy.value[sections[active.value]].label);
+const sectionPosition = computed(() => {
+  const position = `${number(active.value)} / ${number(sections.length - 1)}`;
+  return active.value === 0 && !isMobile.value ? `${position} · ${copy.value.hero.location}` : position;
+});
+const activePanel = computed(() => currentScreen()?.querySelector('.text-panel') ?? null);
 const aboutBackground = ref(null);
 const approachBackground = ref(null);
-const wordBackground = computed(() => sections[active.value] === 'about'
-  ? aboutBackground.value
-  : sections[active.value] === 'approach' ? approachBackground.value : null);
-const previewedSection = ref(null);
-const copyStatus = ref('');
-const selectedExpertise = ref(expertiseIds[0]);
-const selectedCollaboration = ref(0);
+const hoveredExpertise = ref(null);
+const openExpertise = ref(null);
+const hoveredCollaboration = ref(null);
+const focusedCollaboration = ref(null);
+const pinnedCollaboration = ref(null);
 const collaborationBackgrounds = ['graphic-design', 'content', 'motion'];
-const sectionBackground = computed(() => {
-  const id = {
-    expertise: selectedExpertise.value,
-    collaborations: collaborationBackgrounds[selectedCollaboration.value],
-  }[sections[active.value]];
-  return id ? `/images/expertise/${id}.jpg` : null;
+const previewHighlight = computed(() => {
+  if (sections[active.value] === 'about') return aboutBackground.value;
+  if (sections[active.value] === 'approach') return approachBackground.value;
+  return null;
 });
-const captionSection = computed(() => previewedSection.value ?? active.value);
-const sectionNumber = computed(() => String(captionSection.value).padStart(2, '0'));
-const sectionLabel = computed(() => previewedSection.value === null && active.value === 0
-  ? copy.value.hero.location
-  : sectionDots.value[captionSection.value].label);
+const previewBackground = computed(() => {
+  const section = sections[active.value];
+  if (section === 'hero') return '/images/slider/keyboard.jpg';
+  if (previewHighlight.value) return previewHighlight.value.video ?? previewHighlight.value.image;
+  const expertise = isMobile.value ? openExpertise.value : hoveredExpertise.value;
+  if (section === 'expertise' && expertise) {
+    return expertiseBackgrounds[expertise];
+  }
+  const collaboration = hoveredCollaboration.value ?? pinnedCollaboration.value ?? focusedCollaboration.value;
+  if (section === 'collaborations' && collaboration !== null) {
+    return `/images/expertise/${collaborationBackgrounds[collaboration]}.jpg`;
+  }
+  return null;
+});
+const previewVideo = computed(() => Boolean(previewHighlight.value?.video));
+const allowVideo = ref(false);
+const showPreviewVideo = computed(() => previewVideo.value && allowVideo.value);
+const readyAboutSource = ref(null);
+const aboutPreviewReady = computed(() => active.value === 1 && readyAboutSource.value !== null &&
+  readyAboutSource.value === previewBackground.value && (!previewVideo.value || showPreviewVideo.value));
+watch([previewBackground, showPreviewVideo], () => { readyAboutSource.value = null; });
+
+function markAboutPreviewReady(event) {
+  const source = event.currentTarget.getAttribute('src');
+  if (active.value === 1 && source === previewBackground.value) readyAboutSource.value = source;
+}
 let wheelTimer;
 let wheelMode;
 let wheelDistance = 0;
 let touchStart = null;
 let gestureUnlockAt = 0;
-let copyTimer;
+let entranceMotion;
+let mobileViewport;
 
-async function onExpertiseToggle(id, event) {
-  const row = event.currentTarget;
-  if (!row.open) return;
-  selectedExpertise.value = id;
-  if (sections[active.value] !== 'expertise' || !window.matchMedia('(max-width: 700px)').matches) return;
-
-  await nextTick();
-  if (!row.open || sections[active.value] !== 'expertise') return;
-  const screen = currentScreen();
-  const viewport = screen.getBoundingClientRect();
-  const title = row.querySelector('summary').getBoundingClientRect();
-  const intro = row.querySelector('.expertise-content > p').getBoundingClientRect();
-  const previewBottom = intro.top + Math.min(intro.height, 72);
-  if (title.top < viewport.top + 8) {
-    screen.scrollTop += title.top - viewport.top - 8;
-  } else if (previewBottom > viewport.bottom - 12) {
-    screen.scrollTop += Math.min(previewBottom - viewport.bottom + 12, title.top - viewport.top - 8);
-  }
+function previewCollaboration(index, event) {
+  if (!isMobile.value && event.pointerType !== 'touch') hoveredCollaboration.value = index;
 }
 
-function selectFromDots(index) {
-  previewedSection.value = null;
-  select(index);
+function focusCollaboration(index, event) {
+  if (!isMobile.value && event.currentTarget.matches(':focus-visible')) focusedCollaboration.value = index;
 }
 
-async function copyEmail() {
-  clearTimeout(copyTimer);
-  try {
-    await navigator.clipboard.writeText(email);
-    copyStatus.value = 'copied';
-  } catch {
-    copyStatus.value = 'error';
+function previewExpertise(id, event) {
+  if (!isMobile.value && event.pointerType !== 'touch') hoveredExpertise.value = id;
+}
+
+function syncOpenExpertise() {
+  openExpertise.value = expertiseScreen.value?.querySelector('details[open]')?.id ?? null;
+}
+
+function clearCollaborationOutside(event) {
+  if (pinnedCollaboration.value !== null && !event.target.closest?.('.collaboration-preview')) {
+    pinnedCollaboration.value = null;
   }
-  copyTimer = setTimeout(() => { copyStatus.value = ''; }, copyStatus.value === 'error' ? 4000 : 1800);
 }
 
 function currentScreen() {
@@ -266,19 +277,25 @@ function currentScreen() {
 
 function syncHash() {
   const hash = route.hash.slice(1);
-  const screen = sections.indexOf(hash);
-  if (!hash || hash === 'top') active.value = 0;
-  else if (screen >= 0) active.value = screen;
-  else if (hash === 'footer') active.value = 5;
-  else if (expertiseIds.includes(hash)) active.value = 2;
-  if (hash === 'footer' || expertiseIds.includes(hash)) {
+  const isExpertise = expertiseIds.includes(hash);
+  const index = !hash || hash === 'top' ? 0 : hash === 'footer' ? sections.length - 1
+    : isExpertise ? 2 : sections.indexOf(hash);
+  if (index < 0) return;
+  active.value = index;
+  if (isExpertise) {
     nextTick(() => document.getElementById(hash)?.scrollIntoView({ block: 'nearest' }));
   }
 }
 
+function syncViewport() {
+  isMobile.value = mobileViewport.matches;
+  hoveredExpertise.value = null;
+  hoveredCollaboration.value = null;
+  focusedCollaboration.value = null;
+}
+
 async function select(index, focus = false) {
   if (index < 0 || index >= sections.length || index === active.value) return;
-  previewedSection.value = null;
   active.value = index;
   void router.replace({ path: route.path, query: route.query, hash: index ? '#' + sections[index] : '' });
   await nextTick();
@@ -294,11 +311,13 @@ function step(direction, focus = false) {
   select(active.value + direction, focus);
 }
 
-function scrollable(target, direction) {
-  const foot = target?.closest?.('.editorial-footer');
-  return [foot, currentScreen()].find(element => element && (direction > 0
-    ? element.scrollTop + element.clientHeight < element.scrollHeight - 2
-    : element.scrollTop > 2));
+function scrollable(direction) {
+  const screen = currentScreen();
+  if (!screen) return;
+  const canScroll = direction > 0
+    ? screen.scrollTop + screen.clientHeight < screen.scrollHeight - 2
+    : screen.scrollTop > 2;
+  if (canScroll) return screen;
 }
 
 function onWheel(event) {
@@ -309,7 +328,7 @@ function onWheel(event) {
     wheelDistance = 0;
   }, 180);
   const direction = Math.sign(event.deltaY);
-  const textScroll = scrollable(event.target, direction);
+  const textScroll = scrollable(direction);
   if (!wheelMode && textScroll) wheelMode = 'read';
   if (wheelMode === 'read' && textScroll?.contains(event.target)) return;
   event.preventDefault();
@@ -322,15 +341,15 @@ function onWheel(event) {
 }
 
 function onTouchStart(event) {
-  if (event.touches.length !== 1 || event.target.closest?.('.section-dots')) {
+  if (event.touches.length !== 1 || event.target.closest?.('.slide-cartouche')) {
     touchStart = null;
     return;
   }
   const { clientX, clientY } = event.touches[0];
   touchStart = {
     clientX, clientY,
-    canScrollDown: Boolean(scrollable(event.target, 1)),
-    canScrollUp: Boolean(scrollable(event.target, -1)),
+    canScrollDown: Boolean(scrollable(1)),
+    canScrollUp: Boolean(scrollable(-1)),
   };
 }
 
@@ -351,7 +370,7 @@ function onKeyDown(event) {
   const backward = ['ArrowUp', 'PageUp', 'ArrowLeft'];
   if (!forward.includes(event.key) && !backward.includes(event.key)) return;
   const direction = backward.includes(event.key) || (event.key === ' ' && event.shiftKey) ? -1 : 1;
-  const textScroll = !['ArrowLeft', 'ArrowRight'].includes(event.key) && scrollable(event.target, direction);
+  const textScroll = !['ArrowLeft', 'ArrowRight'].includes(event.key) && scrollable(direction);
   event.preventDefault();
   if (textScroll) {
     textScroll.scrollTop += direction * (event.key.startsWith('Arrow') ? 48 : textScroll.clientHeight * 0.75);
@@ -360,19 +379,61 @@ function onKeyDown(event) {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  mobileViewport = window.matchMedia('(max-width: 44rem), (max-width: 950px) and (max-height: 610px), (hover: none) and (pointer: coarse)');
+  mobileViewport.addEventListener('change', syncViewport);
+  syncViewport();
   syncHash();
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('keydown', onKeyDown);
+  document.addEventListener('pointerdown', clearCollaborationOutside);
+
+  await nextTick();
+  if (!landing.value) return;
+  entranceMotion = gsap.matchMedia();
+  entranceMotion.add('(prefers-reduced-motion: no-preference)', () => {
+    allowVideo.value = true;
+    return () => { allowVideo.value = false; };
+  });
+  entranceMotion.add('(prefers-reduced-motion: no-preference)', () =>
+    watch([active, isMobile], (_state, _previous, onCleanup) => {
+      if (isMobile.value) return;
+      const [title, ...content] = currentScreen()?.querySelectorAll('[data-reveal]') ?? [];
+      if (!title) return;
+
+      const entrance = gsap.timeline({
+        defaults: { ease: 'sine.out', clearProps: 'opacity,transform' },
+      });
+      entrance
+        .fromTo(title, { opacity: 0.42, y: 18 }, { opacity: 1, y: 0, duration: 0.72 })
+        .fromTo(content, { opacity: 0, y: 14 }, {
+          opacity: 1, y: 0, duration: 0.68, stagger: 0.12, immediateRender: true,
+        }, 0.24);
+      onCleanup(() => entrance.revert());
+    }, { immediate: true, flush: 'post' }),
+  );
 });
 
-watch(() => route.hash, syncHash);
+watch(() => route.hash, () => syncHash());
+watch(active, (_index, previous) => {
+  if (sections[previous] === 'collaborations') {
+    hoveredCollaboration.value = null;
+    focusedCollaboration.value = null;
+    pinnedCollaboration.value = null;
+  }
+  if (sections[previous] !== 'expertise') return;
+  hoveredExpertise.value = null;
+  const row = expertiseScreen.value?.querySelector('details[open]');
+  if (row && !isMobile.value) row.open = false;
+});
 
 onBeforeUnmount(() => {
-  clearTimeout(copyTimer);
+  entranceMotion?.revert();
+  mobileViewport?.removeEventListener('change', syncViewport);
   clearTimeout(wheelTimer);
   window.removeEventListener('wheel', onWheel);
   window.removeEventListener('keydown', onKeyDown);
+  document.removeEventListener('pointerdown', clearCollaborationOutside);
 });
 </script>
 

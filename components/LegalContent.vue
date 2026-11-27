@@ -4,8 +4,9 @@
 
     <section>
       <h2>01 — {{ fr ? 'Éditeur' : 'Publisher' }}</h2>
-      <p>{{ fr ? 'vince.works présente mon travail de direction artistique et de design.' : 'vince.works showcases my art direction and design practice.' }}</p>
-      <p>{{ fr ? 'Éditeur et directeur de la publication : Vincent G.' : 'Publisher and publication director: Vincent G.' }}<br />
+      <p>{{ fr ? 'vince.works est un site vitrine qui présente mon travail de direction artistique et de design. Toute prise de contact se fait par e-mail.' : 'vince.works is a portfolio showcasing my art direction and design practice. All enquiries are made by email.' }}</p>
+      <p>{{ fr ? 'Éditeur et directeur de la publication : Vincent Dominique Jean-Marc Gorin, entrepreneur individuel (EI).' : 'Publisher and publication director: Vincent Dominique Jean-Marc Gorin, sole proprietor registered in France (EI).' }}<br />
+        {{ fr ? 'Immatriculé au Registre national des entreprises (RNE) sous le numéro SIREN 830 567 111.' : 'Registered with the French National Business Register (RNE) under SIREN 830 567 111.' }}<br />
         Contact: <a href="mailto:hello@vince.works">hello@vince.works</a>
       </p>
     </section>
@@ -14,6 +15,7 @@
       <h2>02 — {{ fr ? 'Hébergement' : 'Hosting' }}</h2>
       <p>Netlify, Inc.<br />101 2nd Street<br />San Francisco, CA 94105, {{ fr ? 'États-Unis' : 'United States' }}.</p>
       <p><a href="https://www.netlify.com/legal/terms-of-use/" target="_blank" rel="noopener noreferrer">{{ fr ? 'Coordonnées et informations légales de Netlify' : 'Netlify contact details and legal information' }} ↗</a><br />
+        <a href="tel:+14153233482">+1 415 323 3482</a><br />
         <a href="mailto:support@netlify.com">support@netlify.com</a>
       </p>
     </section>
@@ -37,11 +39,12 @@
 
     <section>
       <h2>05 — {{ fr ? 'Crédits' : 'Credits' }}</h2>
-      <p>{{ fr ? 'Direction artistique : vince.works.' : 'Art direction: vince.works.' }}<br />{{ fr ? 'Motif ASCII adapté du' : 'ASCII artwork adapted from' }}
-        <a href="https://tympanus.net/codrops/2024/11/13/creating-an-ascii-shader-using-ogl/" target="_blank" rel="noopener noreferrer">{{ fr ? 'tutoriel d’Andrico Karoulla pour Codrops' : 'Andrico Karoulla’s tutorial for Codrops' }} ↗</a>{{ fr ? '. Les licences et crédits techniques figurent dans le code source du projet.' : '. Licences and technical credits are preserved in the project source.' }}</p>
+      <p>{{ fr ? 'Direction artistique : vince.works. Les licences et crédits techniques figurent dans le code source du projet.' : 'Art direction: vince.works. Licences and technical credits are preserved in the project source.' }}</p>
     </section>
 
-    <NuxtLink class="back-home" :to="fr ? '/fr' : '/'">{{ fr ? '← RETOUR À L’ACCUEIL' : '← BACK HOME' }}</NuxtLink>
+    <NuxtLink class="back-home link-button" :to="fr ? '/fr' : '/'">
+      {{ fr ? 'RETOUR À L’ACCUEIL' : 'BACK HOME' }} <span class="link-button-arrow" aria-hidden="true">↗</span>
+    </NuxtLink>
   </ContentPanel>
 </template>
 
@@ -51,6 +54,6 @@ const fr = computed(() => props.locale === 'fr');
 </script>
 
 <style scoped>
-#legal-title { white-space: normal; }
+#legal-title { text-align: center; white-space: normal; }
 #legal :deep(h2) { white-space: normal; }
 </style>

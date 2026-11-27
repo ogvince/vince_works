@@ -1,8 +1,9 @@
 <template>
-  <div>
-    <p v-for="({ before, term, after }, index) in lines" :key="index">
+  <div ref="prose">
+    <p v-for="({ before, term, after }, index) in lines" :key="index" data-reveal>
       <template v-if="term">{{ before }}<button type="button" class="backdrop-word"
         :class="{ 'is-previewed': current === index }"
+        :aria-pressed="tapMode ? pinned === index : undefined"
         @pointerenter="enter(index, $event)" @pointerleave="leave"
         @focus="focus(index, $event)" @blur="focused = null"
         @click="toggle(index, $event)" @keydown.esc.stop="clear">{{ term }}</button>{{ after }}</template>
@@ -18,8 +19,10 @@ const props = defineProps({
   paragraphs: { type: Array, required: true },
   highlights: { type: Array, required: true },
   active: { type: Boolean, required: true },
+  tapMode: Boolean,
 });
 const emit = defineEmits(['preview']);
+const prose = ref(null);
 const hovered = ref(null);
 const focused = ref(null);
 const pinned = ref(null);
@@ -39,7 +42,7 @@ function clear() {
 }
 
 function enter(index, event) {
-  if (event.pointerType === 'touch') return;
+  if (props.tapMode || event.pointerType === 'touch') return;
   clear();
   hovered.value = index;
 }
@@ -49,19 +52,33 @@ function leave(event) {
 }
 
 function focus(index, event) {
-  if (event.currentTarget.matches(':focus-visible')) focused.value = index;
+  if (!props.tapMode && event.currentTarget.matches(':focus-visible')) focused.value = index;
 }
 
 function toggle(index, event) {
-  if (event.pointerType !== 'touch' && !window.matchMedia('(hover: none)').matches) return;
+  if (!props.tapMode && event.pointerType !== 'touch' && !window.matchMedia('(hover: none)').matches) return;
   const previous = pinned.value;
   clear();
   pinned.value = previous === index ? null : index;
 }
 
-watch(() => props.active, active => { if (!active) clear(); });
-watch(() => props.active && current.value !== null ? props.highlights[current.value]?.image : null,
-  source => emit('preview', source ?? null));
+watch([() => props.active, () => props.tapMode], ([active, tapMode]) => {
+  clear();
+  if (!active || !tapMode) return;
+  const index = props.highlights.findIndex(highlight => highlight.mobileDefault);
+  if (index >= 0) pinned.value = index;
+});
+watch(pinned, (index, _previous, onCleanup) => {
+  if (index === null) return;
+  function clearOutside(event) {
+    const word = event.target.closest?.('.backdrop-word');
+    if (!word || !prose.value?.contains(word)) clear();
+  }
+  document.addEventListener('pointerdown', clearOutside);
+  onCleanup(() => document.removeEventListener('pointerdown', clearOutside));
+});
+watch(() => props.active ? props.highlights[current.value] ?? null : null,
+  highlight => emit('preview', highlight));
 </script>
 
 <style scoped>
