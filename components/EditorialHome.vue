@@ -27,7 +27,7 @@
           'backdrop-crossfade': active !== 3 || isMobile,
         }"
         aria-hidden="true">
-        <video v-if="previewVideo" :src="previewBackground" :poster="heroVideo ? mobileHeroPoster : undefined"
+        <video v-if="previewVideo" :src="previewBackground" :poster="heroVideo ? heroImage : undefined"
           autoplay muted loop playsinline @playing="markAboutPreviewReady" @error="onBackdropVideoError"></video>
         <img v-else :src="previewBackground" alt="" decoding="async" @load="markAboutPreviewReady">
       </div>
@@ -42,9 +42,10 @@
       }" />
 
     <main id="main" tabindex="-1">
-      <section id="hero" v-show="active === 0" class="hero home-screen" aria-labelledby="hero-title">
+      <section id="hero" v-show="active === 0" class="hero home-screen" aria-labelledby="hero-title"
+        :data-cursor-label="copy.ui.cursorScroll" data-cursor-mark="↓">
         <div class="shell hero-inner">
-          <div class="hero-panel text-panel">
+          <div class="hero-panel text-panel" data-cursor-ignore>
             <h1 id="hero-title" lang="en" tabindex="-1" data-reveal>{{ headline }}</h1>
             <div class="hero-copy">
               <p data-reveal>{{ copy.hero.role }}</p>
@@ -67,7 +68,7 @@
         <div class="section-content reading-column text-panel">
           <h2 id="about-heading" tabindex="-1" data-reveal>{{ copy.about.title }}</h2>
           <BackdropProse class="prose" :paragraphs="copy.about.paragraphs" :highlights="copy.about.highlights"
-            :active="active === 1" :tap-mode="isMobile" @preview="aboutBackground = $event" />
+            :active="active === 1" :tap-mode="isMobile" :cursor-label="copy.ui.cursorPreview" @preview="aboutBackground = $event" />
         </div>
       </section>
 
@@ -100,7 +101,7 @@
         <div class="section-content reading-column text-panel">
           <h2 id="approach-heading" tabindex="-1" data-reveal>{{ copy.approach.title }}</h2>
           <BackdropProse class="prose" :paragraphs="copy.approach.paragraphs" :highlights="copy.approach.highlights"
-            :active="active === 3" :tap-mode="isMobile" @preview="approachBackground = $event" />
+            :active="active === 3" :tap-mode="isMobile" :cursor-label="copy.ui.cursorPreview" @preview="approachBackground = $event" />
         </div>
       </section>
 
@@ -145,7 +146,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { gsap } from 'gsap/dist/gsap.js';
-import { email, expertiseBackgrounds, expertiseIds, headline, home, siteUrl } from '~/content/home.mjs';
+import { email, expertiseBackgrounds, expertiseIds, headline, home, mobileHomeBackgrounds, siteUrl } from '~/content/home.mjs';
 
 const props = defineProps({ locale: { type: String, required: true } });
 const languages = ['fr', 'en'];
@@ -209,7 +210,7 @@ const openExpertise = ref(null);
 const hoveredCollaboration = ref(null);
 const focusedCollaboration = ref(null);
 const pinnedCollaboration = ref(null);
-const collaborationBackgrounds = ['graphic-design', 'content', 'motion'];
+const collaborationBackgrounds = ['projets-sur-mesure', 'accompagnement-creatif', 'synergies-creatives'];
 const previewHighlight = computed(() => {
   if (sections[active.value] === 'about') return aboutBackground.value;
   if (sections[active.value] === 'approach') return approachBackground.value;
@@ -217,14 +218,14 @@ const previewHighlight = computed(() => {
 });
 const allowVideo = ref(false);
 const heroVideoFailed = ref(false);
-const mobileHeroPoster = '/images/slider/mobile/keyboard.jpg';
-const mobileHeroVideo = '/videos/vince.mp4';
+const heroImage = '/book/home/intro/alienware.jpg';
+const mobileHeroVideo = '/book/home/intro/showreel-mobile.mp4';
 const heroVideo = computed(() => active.value === 0 && isMobile.value && allowVideo.value && !heroVideoFailed.value);
-const previewBackground = computed(() => {
+const previewSource = computed(() => {
   const section = sections[active.value];
   if (section === 'hero') {
     if (heroVideo.value) return mobileHeroVideo;
-    return isMobile.value ? mobileHeroPoster : '/images/slider/keyboard.jpg';
+    return heroImage;
   }
   if (previewHighlight.value) return previewHighlight.value.video ?? previewHighlight.value.image;
   const expertise = isMobile.value ? openExpertise.value : hoveredExpertise.value;
@@ -233,9 +234,13 @@ const previewBackground = computed(() => {
   }
   const collaboration = hoveredCollaboration.value ?? pinnedCollaboration.value ?? focusedCollaboration.value;
   if (section === 'collaborations' && collaboration !== null) {
-    return `/images/expertise/${collaborationBackgrounds[collaboration]}.jpg`;
+    return `/book/home/collaborations/${collaborationBackgrounds[collaboration]}.jpg`;
   }
   return null;
+});
+const previewBackground = computed(() => {
+  const source = previewSource.value;
+  return isMobile.value && mobileHomeBackgrounds[source] ? mobileHomeBackgrounds[source] : source;
 });
 const previewVideo = computed(() => heroVideo.value || Boolean(previewHighlight.value?.video));
 const showPreviewVideo = computed(() => previewVideo.value && allowVideo.value);

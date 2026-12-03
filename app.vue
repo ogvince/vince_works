@@ -1,6 +1,7 @@
 <template>
   <div id="vince_works">
     <NuxtPage />
+    <CursorCue />
   </div>
 </template>
 <style>
@@ -21,6 +22,9 @@
   --viewport-height: 100vh;
   --panel-radius: 5px;
   --panel-paper: #f2f2f2;
+  --panel-control-width: 48px;
+  --panel-divider: rgb(0 0 0 / 12%);
+  --panel-control-hover: rgb(0 0 0 / 8%);
   --guide-line: rgb(255 255 255 / 9%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

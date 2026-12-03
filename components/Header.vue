@@ -29,13 +29,13 @@
       </NuxtLink>
     </div>
 
-    <button type="button" @click="toggleMenu" class="menu-icon header-control" id="vince_works-menu" aria-label="Menu" :aria-expanded="menuOpen">
-      <img src="/images/svg/burger.svg" id="burger" alt="" />
-      <img src="/images/svg/cross.svg" id="cross" alt="" />
+    <button type="button" @click="toggleMenu" class="header-control" id="vince_works-menu" aria-label="Menu" :aria-expanded="menuOpen">
+      <img src="/book/brand/interface/burger.svg" id="burger" alt="" />
+      <img src="/book/brand/interface/cross.svg" id="cross" alt="" />
     </button>
 
     <button type="button" @click="toggleMail" class="header-control" id="vince_works-mail" aria-label="Contact" :aria-expanded="mailOpen">
-      <img src="/images/svg/mail.svg" id="mail" alt="" />
+      <img src="/book/brand/interface/mail.svg" id="mail" alt="" />
     </button>
 
     <Transition name="header-fade">
@@ -123,10 +123,24 @@ onBeforeUnmount(() => {
 <style lang="scss">
 .header-control {
   appearance: none;
+  display: grid;
+  place-items: center;
+  min-width: 0;
   border: 0;
+  border-radius: var(--panel-radius);
   padding: 0;
   background: transparent;
   color: inherit;
+  cursor: pointer;
+
+  img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: brightness(0) opacity(0.68);
+  }
+
+  &:active { background: var(--panel-control-hover); }
 }
 
 .legacy-header :focus-visible {
@@ -142,7 +156,9 @@ onBeforeUnmount(() => {
   right: var(--panel-right);
   margin-inline: auto;
   z-index: 1000;
-  display: block;
+  display: grid;
+  grid-template-columns: var(--panel-control-width) minmax(0, 1fr) var(--panel-control-width);
+  grid-template-rows: minmax(0, 1fr);
   width: var(--panel-width);
   height: var(--panel-height);
   background: var(--panel-paper);
@@ -151,13 +167,19 @@ onBeforeUnmount(() => {
 }
 
 #vince_works-logo {
-  position: absolute;
-  top: 15%;
-  inset-inline: 0;
-  margin-inline: auto;
-  width: min(200px, calc(100% - 120px));
-  height: 70%;
-  cursor: pointer;
+  grid-area: 1 / 2;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-inline: 1px solid var(--panel-divider);
+
+  a {
+    display: grid;
+    place-items: center;
+    width: min(180px, calc(100% - 1rem));
+    height: calc(var(--panel-height) * 0.7);
+  }
 
   svg {
     width: 100%;
@@ -170,18 +192,11 @@ onBeforeUnmount(() => {
 }
 
 #vince_works-menu {
-  left: 10px;
-  height: 100%;
-  width: 50px;
-  display: grid;
-  place-items: center start;
+  grid-area: 1 / 1;
 
   #burger,
   #cross {
     grid-area: 1 / 1;
-    width: 30px;
-    height: 30px;
-    filter: brightness(0);
   }
 
   #cross,
@@ -190,46 +205,21 @@ onBeforeUnmount(() => {
   &[aria-expanded="true"] #cross { opacity: 1; }
 }
 
+#vince_works-mail { grid-area: 1 / 3; }
+.legacy-header .header-control:focus-visible { outline-offset: -3px; }
+
+@media (hover: hover) {
+  .header-control:hover { background: var(--panel-control-hover); }
+}
+
 .header-fade-enter-from,
 .header-fade-leave-to { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .header-fade-enter-active { transition: opacity 260ms ease-out; }
   .header-fade-leave-active { transition: opacity 180ms ease-in; }
+  .header-control { transition: background-color 220ms ease; }
   #vince_works-menu img { transition: opacity 220ms ease-in-out; }
-}
-
-#vince_works-mail {
-  position: absolute;
-  right: 10px;
-  height: 100%;
-  width: 33px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  cursor: pointer;
-
-  #mail {
-    width: 33px;
-    height: 33px;
-    filter: brightness(0);
-  }
-}
-
-.menu-icon {
-  position: absolute;
-  top: 1px;
-  right: 1px;
-  cursor: pointer;
-
-  svg {
-    width: 30px;
-    height: 30px;
-
-    path {
-      fill: currentColor;
-    }
-  }
 }
 
 .overlay-menu {
@@ -267,7 +257,7 @@ onBeforeUnmount(() => {
     }
 
     a + a {
-      border-left: 1px solid #ccc;
+      border-left: 1px solid var(--panel-divider);
     }
 
     a[aria-current] {

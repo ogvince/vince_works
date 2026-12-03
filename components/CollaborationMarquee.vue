@@ -7,7 +7,7 @@
           <ul v-for="copy in 2" :key="copy" class="logo-list" :class="{ 'logo-repeat': copy === 2 }"
             :aria-label="copy === 1 ? labels.logos : undefined" :aria-hidden="copy === 2 ? 'true' : undefined">
             <li v-for="logo in logos" :key="logo.name">
-              <img v-if="logo.file" :src="'/images/collaborations/' + logo.file" :alt="copy === 1 ? logo.name : ''" decoding="async">
+              <img v-if="logo.file" :src="'/book/home/collaborations/logos/' + logo.file" :alt="copy === 1 ? logo.name : ''" decoding="async">
               <span v-else class="logo-name">{{ logo.name }}</span>
             </li>
           </ul>
@@ -31,6 +31,7 @@ const paused = ref(false);
 
 <style scoped>
 .logo-marquee {
+  --logo-gap: clamp(2rem, 5vw, 4rem);
   width: min(100%, 54rem);
   margin: clamp(1.25rem, 3vh, 2rem) auto 0;
 }
@@ -60,24 +61,23 @@ const paused = ref(false);
 .logo-list {
   display: flex;
   align-items: center;
+  column-gap: var(--logo-gap);
   flex: none;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--logo-gap) 0 0;
 }
 .logo-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  width: clamp(6.25rem, 11vw, 8rem);
   height: 44px;
 }
 .logo-list img {
   display: block;
-  max-width: 72%;
-  max-height: 22px;
+  max-width: clamp(4.5rem, 7.92vw, 5.76rem);
   width: auto;
-  height: auto;
+  height: 22px;
+  object-fit: contain;
   filter: brightness(0) invert(1);
 }
 .logo-name {
@@ -116,7 +116,7 @@ const paused = ref(false);
 @media (prefers-reduced-motion: reduce) {
   .logo-window { mask-image: none; }
   .logo-track { width: 100%; animation: none; }
-  .logo-list { width: 100%; flex-wrap: wrap; justify-content: center; }
+  .logo-list { width: 100%; flex-wrap: wrap; justify-content: center; padding: 0; }
   .logo-repeat, .logo-toggle { display: none; }
 }
 </style>

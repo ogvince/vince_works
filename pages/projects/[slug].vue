@@ -13,7 +13,7 @@ definePageMeta({ key: route => 'vince-project-' + route.params.slug, pageTransit
 
 const route = useRoute();
 const project = projects.find(item => item.id === route.params.slug);
-if (!project) throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true });
+if (!project || project.locked) throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true });
 
 const locale = computed(() => route.path.startsWith('/fr/') ? 'fr' : 'en');
 const path = '/projects/' + project.id;
@@ -22,7 +22,8 @@ const title = project.title + ' — vince.works';
 useHead(() => {
   const canonical = siteUrl + (locale.value === 'fr' ? '/fr' : '') + path;
   const description = project.description[locale.value];
-  const image = siteUrl + project.media[0].poster;
+  const firstMedia = project.media[0];
+  const image = siteUrl + (firstMedia.poster ?? firstMedia.src);
   return {
     title,
     htmlAttrs: { lang: locale.value },

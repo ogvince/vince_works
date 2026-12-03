@@ -87,18 +87,17 @@
   .word-backdrop-enter-from, .word-backdrop-leave-to { opacity: 0; }
 }
 .hero-inner {
+  width: min(var(--panel-preferred-width), calc(100% - 2 * var(--panel-edge)));
   min-height: 100%;
-  padding-block: clamp(1rem, 4vh, 3rem);
   display: grid;
-  align-content: safe center;
-  justify-items: center;
-  text-align: center;
+  align-content: safe end;
 }
-.hero-panel {
+.hero-panel.text-panel {
   display: grid;
-  max-width: 100%;
-  justify-items: center;
-  gap: clamp(1.25rem, 4vh, 3rem);
+  width: 100%;
+  gap: 0.3rem;
+  padding: 0.65rem 0.8rem;
+  text-align: center;
 }
 .text-panel {
   padding: var(--text-panel-padding);
@@ -116,10 +115,10 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.hero-copy { max-width: 37rem; }
-.hero-copy p + p { margin-top: 0.55rem; color: var(--muted); }
+.hero-copy p + p { margin-top: 0.2rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; margin-top: 1.5rem; }
-.hero-copy .link-button { text-transform: uppercase; }
+.hero-copy .actions { gap: 0.35rem; margin-top: 0.45rem; }
+.hero-copy .link-button { gap: 0.4rem; padding-inline: 0.65rem; text-transform: uppercase; }
 .editorial-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -136,7 +135,6 @@
   overflow-wrap: anywhere;
 }
 .editorial .prose { max-width: 58ch; margin: 1.5rem auto 0; color: var(--muted); }
-.hero-copy p,
 .editorial .prose,
 .text-panel :is(.expertise-content, .collaborations) p {
   text-align: justify;
@@ -277,22 +275,7 @@
   padding-block: clamp(0.75rem, 3svh, 1.5rem);
 }
 .editorial--mobile .text-panel { min-width: 0; }
-.editorial--mobile .hero-inner {
-  width: min(var(--panel-preferred-width), calc(100% - 2 * var(--panel-edge)));
-  align-content: safe end;
-  padding-block: 0;
-}
-.editorial--mobile .hero-panel {
-  width: 100%;
-  gap: 0.3rem;
-  padding: 0.65rem 0.8rem;
-}
-.editorial--mobile .hero-copy { width: 100%; }
 .editorial--mobile .hero-description { display: none; }
-.editorial--mobile .hero-copy .hero-location { margin-top: 0.15rem; }
-.editorial--mobile .hero-copy p { text-align: center; text-align-last: auto; }
-.editorial--mobile .hero-copy .actions { gap: 0.35rem; margin-top: 0.45rem; }
-.editorial--mobile .hero-copy .link-button { gap: 0.4rem; padding-inline: 0.65rem; }
 .editorial.editorial--mobile .prose,
 .editorial--mobile .text-panel :is(.expertise-content, .collaborations) p { text-align: start; }
 .editorial--mobile .collaborations { margin-top: 0.75rem; }

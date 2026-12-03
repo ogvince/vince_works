@@ -6,24 +6,30 @@ export const headline = 'Great design for great people';
 // IDs stay the same across languages so deep links survive a language change.
 export const expertiseIds = ['branding', 'graphic-design', 'web', 'motion', 'content'];
 export const expertiseBackgrounds = {
-  branding: '/images/slider/DAVISUALS.jpg',
-  'graphic-design': '/images/slider/screen-print.jpg',
-  web: '/images/slider/code.jpg',
-  motion: '/images/slider/pc.jpg',
-  content: '/images/slider/content.jpg',
+  branding: '/book/home/expertise/identite-visuelle.jpg',
+  'graphic-design': '/book/home/expertise/serigraphie.jpg',
+  web: '/book/home/expertise/developpement-web.jpg',
+  motion: '/book/home/expertise/motion-design.jpg',
+  content: '/book/home/expertise/creation-contenu.jpg',
+};
+
+export const mobileHomeBackgrounds = {
+  '/book/home/about/cultures-alternatives.jpg': '/book/home/about/cultures-alternatives-mobile.jpg',
+  '/book/home/expertise/serigraphie.jpg': '/book/home/expertise/serigraphie-mobile.jpg',
+  '/book/home/expertise/developpement-web.jpg': '/book/home/expertise/developpement-web-mobile.jpg',
+  '/book/home/approach/proposition-creative.jpg': '/book/home/approach/proposition-creative-mobile.jpg',
 };
 
 export const collaborationLogos = [
   { name: 'Stellantis', file: 'stellantis.svg' },
   { name: 'Peugeot', file: 'peugeot.svg' },
-  { name: 'Applecore' },
+  { name: 'applecore' },
   { name: 'Free2move', file: 'free2move.svg' },
   { name: 'EDF', file: 'edf.svg' },
   { name: 'Mad&Women' },
-  { name: 'Citroën', file: 'citroen.svg' },
+  { name: 'Citroën', file: 'citroen-wordmark.svg' },
   { name: 'FACEIT', file: 'faceit.png' },
   { name: 'Crédit Mutuel', file: 'credit-mutuel.svg' },
-  { name: 'Nema Prod' },
   { name: 'MaMA Music & Convention', file: 'mama.svg' },
   { name: 'Locadélice', file: 'locadelice.svg' },
 ];
@@ -31,7 +37,6 @@ export const collaborationLogos = [
 export const collaborationProfiles = [
   { name: '@mamafestival', url: 'https://www.instagram.com/mamamusicandconvention/' },
   { name: '@madandwomen', url: 'https://www.instagram.com/madandwomen/' },
-  { name: '@nemaprod', url: 'https://www.instagram.com/nemaprod/' },
   { name: '@applecore', url: 'https://www.instagram.com/applecore/' },
   { name: '@adveris', url: 'https://www.instagram.com/adveris_paris/' },
   { name: '@neueweb', url: 'https://www.instagram.com/neueweb/' },
@@ -50,6 +55,7 @@ export const home = {
       contact: 'Contact', skip: 'Skip to content', legal: 'Legal notice', top: 'Back to top',
       sections: 'Sections', home: 'Home',
       previousSection: 'Previous section', nextSection: 'Next section',
+      cursorScroll: 'Scroll to explore', cursorPreview: 'Preview artwork',
       copyEmail: 'Copy email address', emailCopied: 'Copied', copyError: 'Copy unavailable. Select the address to copy it manually.',
       social: 'Collaborations on Instagram',
     },
@@ -63,9 +69,9 @@ export const home = {
     about: {
       label: 'About', title: 'From one form to another',
       highlights: [
-        { term: 'in motion', video: '/videos/mouvement.mp4', mobileDefault: true },
-        { term: 'early experiments', image: '/images/slider/frames.jpg' },
-        { term: 'alternative cultures', image: '/images/slider/saigon-bike.jpg' },
+        { term: 'in motion', video: '/book/home/about/en-mouvement.mp4', mobileDefault: true },
+        { term: 'early experiments', image: '/book/home/about/premiers-essais.jpg' },
+        { term: 'alternative cultures', image: '/book/home/about/cultures-alternatives.jpg' },
       ],
       paragraphs: [
         'I’m an art director and designer. I create visual identities and images that take shape in print, on the web or in motion.',
@@ -108,9 +114,9 @@ export const home = {
     approach: {
       label: 'Approach', title: 'Propose. Explore. Create.',
       highlights: [
-        { term: 'creative thinking', image: '/images/slider/frames.jpg' },
-        { term: 'visual worlds', image: '/images/slider/screen-print.jpg', mobileDefault: true },
-        { term: 'quality of execution', image: '/images/expertise/graphic-design.jpg' },
+        { term: 'creative thinking', image: '/book/home/approach/proposition-creative.jpg' },
+        { term: 'visual worlds', image: '/book/home/expertise/serigraphie.jpg', mobileDefault: true },
+        { term: 'quality of execution', image: '/book/home/collaborations/projets-sur-mesure.jpg' },
       ],
       paragraphs: [
         'Beyond execution, I place creative thinking and initiative at the heart of my work. Understanding context, questioning assumptions, exploring different directions and identifying possibilities that bring greater meaning to a project.',
@@ -149,6 +155,7 @@ export const home = {
       contact: 'Contact', skip: 'Aller au contenu', legal: 'Mentions légales', top: 'Retour en haut',
       sections: 'Sections', home: 'Intro',
       previousSection: 'Section précédente', nextSection: 'Section suivante',
+      cursorScroll: 'Défiler pour explorer', cursorPreview: 'Aperçu du visuel',
       copyEmail: 'Copier l’adresse', emailCopied: 'Copié', copyError: 'Copie indisponible. Sélectionne l’adresse pour la copier.',
       social: 'Collaborations sur Instagram',
     },
@@ -162,9 +169,9 @@ export const home = {
     about: {
       label: 'À propos', title: 'D’une forme à l’autre',
       highlights: [
-        { term: 'en mouvement', video: '/videos/mouvement.mp4', mobileDefault: true },
-        { term: 'premiers essais', image: '/images/slider/frames.jpg' },
-        { term: 'cultures alternatives', image: '/images/slider/saigon-bike.jpg' },
+        { term: 'en mouvement', video: '/book/home/about/en-mouvement.mp4', mobileDefault: true },
+        { term: 'premiers essais', image: '/book/home/about/premiers-essais.jpg' },
+        { term: 'cultures alternatives', image: '/book/home/about/cultures-alternatives.jpg' },
       ],
       paragraphs: [
         'Je suis directeur artistique et designer. Je crée des identités visuelles et des images qui prennent forme sur papier, sur le web ou en mouvement.',
@@ -207,9 +214,9 @@ export const home = {
     approach: {
       label: 'Approche', title: 'Proposer. Explorer. Concrétiser.',
       highlights: [
-        { term: 'proposition créative', image: '/images/slider/frames.jpg' },
-        { term: 'univers cohérents', image: '/images/slider/screen-print.jpg', mobileDefault: true },
-        { term: "qualité d'exécution", image: '/images/expertise/graphic-design.jpg' },
+        { term: 'proposition créative', image: '/book/home/approach/proposition-creative.jpg' },
+        { term: 'univers cohérents', image: '/book/home/expertise/serigraphie.jpg', mobileDefault: true },
+        { term: "qualité d'exécution", image: '/book/home/collaborations/projets-sur-mesure.jpg' },
       ],
       paragraphs: [
         "Au-delà de la réalisation, j'accorde une place essentielle à la réflexion et à la proposition créative. Comprendre un contexte, questionner les évidences, explorer différentes directions et identifier les possibilités qui donnent davantage de sens au projet.",

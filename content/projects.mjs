@@ -1,33 +1,106 @@
-const project = (id, title, desktop, mobile, en, fr, images) => {
-  const stills = images
-    ? images.map(file => `/images/projects/${file}.jpg`)
-    : [1, 2].map(number => `/images/project-frames/${id}-${number}.webp`);
-  const video = { type: 'video', desktop: `/videos/${desktop}.mp4`, mobile: `/videos/${mobile}.mp4` };
-  return {
-    id, title, ...video, description: { en, fr },
-    media: [
-      { ...video, id: 'film', poster: stills[0] },
-      ...stills.map((src, index) => ({ id: `image-${index + 1}`, type: 'image', src })),
-    ],
-  };
+const lockedVideo = (id, title, en, fr, hasMobile = false) => ({
+  id, title, type: 'video', description: { en, fr }, locked: true,
+  desktop: `/book/projects/${id}/00-cover.mp4`,
+  mobile: hasMobile ? `/book/projects/${id}/00-cover-mobile.mp4` : undefined,
+});
+
+const cphr = '/book/projects/cphr';
+const fulgurances = '/book/projects/fulgurances-electroniques';
+
+const cphrCover = {
+  type: 'video',
+  desktop: `${cphr}/00-cover.mp4`,
+  poster: `${cphr}/00-poster.jpg`,
 };
 
-// Selection and order from origin/webgl:pages/projects.vue.
+const fulgurancesCover = {
+  type: 'image',
+  src: `${fulgurances}/00-cover.jpg`,
+};
+
 export const projects = [
-  project('mxm', 'MXM®', 'mxm', 'mxm', '3D Chrome Experiment', 'Expérimentation 3D chromée'),
-  project('clearwave', 'ClearWave™', 'clearwave', 'clearwave', '3D Glass Experiment', 'Expérimentation 3D autour du verre'),
-  project('2000-plus', '2000+®', '2000', '2000m', 'Type & Logo Design', 'Typographie et création de logo'),
-  project('bleu-mercure', 'Bleu Mercure®', 'bm', 'bm', 'Various clothing designs', 'Créations textiles'),
-  project('obsidian-factory', 'Obsidian Factory', 'nokia', 'nokia', 'Pixel art logo design', 'Création de logo en pixel art'),
-  project('cphr-01', 'CPHR®', 'cphr', 'cphrm', 'Logo design & 3D render', 'Création de logo et rendu 3D',
-    ['cypher_01', 'cypher_02', 'cypher_03', 'cypher_04']),
-  project('cphr-02', 'CPHR®', 'cphr2', 'cphr2m', 'Logo design & 3D render', 'Création de logo et rendu 3D'),
-  project('dzt', 'DZT', 'dztm', 'dztm', 'Various Type Beat Artworks', 'Créations visuelles pour type beats'),
-  project('neueweb', 'Neueweb®', 'neueweb', 'neuewebm', 'Branding', 'Identité visuelle', ['neuweb-01', 'neuweb-02']),
-  project('advena', 'Advena', 'advena', 'advenam', 'Golden ratio logo design', 'Logo construit avec le nombre d’or',
-    ['advena_01', 'advena_02']),
-  project('shapes', 'Shapes', 'shapes', 'shapesm', 'Digital shape exploration', 'Exploration de formes numériques'),
-  project('wecg', 'WECG', 'wecg', 'wecgm', 'Logo design', 'Création de logo', ['wecg_01']),
+  {
+    id: 'rhadamanthe',
+    title: 'RHADAMANTHE',
+    titleFr: 'RHADAMANTHE®',
+    type: 'image',
+    src: '/book/projects/rhadamanthe/00-cover.jpg',
+    mobileMatte: '#131313',
+    description: {
+      en: 'Art direction in collaboration with Rose Lormelle',
+      fr: 'Design graphique avec @_roselormelle_',
+    },
+    wrapDescription: true,
+    locked: true,
+  },
+  {
+    ...fulgurancesCover,
+    id: 'fulgurances-electroniques',
+    title: 'Fulgurances Électroniques',
+    titleFr: 'Fulgurances Électroniques®',
+    description: { en: 'Design, VJ & content creation', fr: 'Design, VJ & création de contenu' },
+    info: {
+      en: 'Fulgurances Électroniques brings together graphic design, VJing and content creation. Its visual language carries through from still graphics to projected visuals and moving images.',
+      fr: 'Design graphique d’un festival de musique électronique réunissant VJing et création de contenu. Son univers visuel se décline des supports graphiques aux projections, entre images fixes et animées.',
+    },
+    media: [
+      { ...fulgurancesCover, id: 'image-01' },
+      { id: 'clip-01', type: 'video', desktop: `${fulgurances}/01.mp4` },
+      { id: 'image-02', type: 'image', src: `${fulgurances}/02.jpg`, mobileMatte: '#040809' },
+      { id: 'clip-03', type: 'video', desktop: `${fulgurances}/03.mp4` },
+      { id: 'image-04', type: 'image', src: `${fulgurances}/04.jpg`, mobileMatte: '#0d1215' },
+      { id: 'image-05', type: 'image', src: `${fulgurances}/05.jpg` },
+    ],
+  },
+  {
+    ...cphrCover,
+    id: 'cphr-01',
+    title: 'CPHR®',
+    description: { en: 'Art direction', fr: 'Direction artistique' },
+    info: {
+      en: 'I developed the art direction for CPHR®, a personal project built around a private shop for limited-edition clothing.',
+      fr: 'Direction artistique de CPHR®, mon projet de boutique privée de vêtements en édition limitée.',
+    },
+    media: [
+      { ...cphrCover, id: 'film' },
+      { id: 'clip-01', type: 'video', desktop: `${cphr}/01.mp4`, mobile: `${cphr}/01-mobile.mp4` },
+      { id: 'clip-02', type: 'video', desktop: `${cphr}/02.mp4` },
+      { id: 'clip-03', type: 'video', desktop: `${cphr}/03.mp4`, mobile: `${cphr}/03-mobile.mp4` },
+    ],
+  },
+  {
+    ...lockedVideo('bleu-mercure', 'Bleu Mercure®', 'Various clothing designs', 'Direction artistique'),
+    fit: 'contain',
+  },
+  {
+    id: 'la-fille-d-ipanema',
+    title: 'La fille d’Ipanema',
+    titleFr: 'La fille d’Ipanema®',
+    type: 'image',
+    src: '/book/projects/la-fille-d-ipanema/00-cover.jpg',
+    mobileMatte: '#dc2a5c',
+    description: { en: 'Graphic design', fr: 'Design graphique et vitrophanie' },
+    locked: true,
+  },
+  {
+    ...lockedVideo('advena', 'Advena', 'Golden ratio logo design', 'Golden ratio logo', true),
+    titleFr: 'Advena®',
+  },
+  lockedVideo('2000-plus', '2000+®', 'Type & Logo Design', 'Typographie et création de logo', true),
+  {
+    ...lockedVideo('dzt', 'DZT', 'Various Type Beat Artworks', 'Créations visuelles pour type beats'),
+    titleFr: 'DZT®',
+    fit: 'contain',
+  },
+  lockedVideo('neueweb', 'Neueweb®', 'Branding', 'Identité visuelle & direction artistique', true),
+  {
+    ...lockedVideo('shapes', 'Shapes', 'Digital shape exploration', 'Exploration de formes numériques', true),
+    titleFr: 'Shapes®',
+  },
+  {
+    ...lockedVideo('wecg', 'WECG', 'Logo design', 'Branding à vendre', true),
+    titleFr: 'WECG®',
+  },
 ];
 
 export const projectInfoPlaceholder = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent vitae nibh sit amet neque facilisis posuere, ac finibus tellus elementum. Integer ut justo sed neque malesuada dignissim.';
@@ -38,7 +111,9 @@ export const projectCopy = {
     open: 'View project', back: 'Back to projects', mediaNavigation: 'Project media',
     previous: 'Previous media', next: 'Next media', film: 'Film', image: 'Image',
     previousProject: 'Previous project', nextProject: 'Next project',
-    info: 'Project info',
+    info: 'Project info', hideInfo: 'Hide project info',
+    locked: 'Description coming soon',
+    cursorScroll: 'Scroll to explore', cursorDiscover: 'Click to discover project', cursorOpenInfo: 'Open project info',
     description: 'A selection of design, branding and 3D work by vince.works.',
   },
   fr: {
@@ -46,7 +121,9 @@ export const projectCopy = {
     open: 'Voir le projet', back: 'Retour aux projets', mediaNavigation: 'Médias du projet',
     previous: 'Média précédent', next: 'Média suivant', film: 'Film', image: 'Image',
     previousProject: 'Projet précédent', nextProject: 'Projet suivant',
-    info: 'Infos projet',
+    info: 'Infos projet', hideInfo: 'Masquer les infos',
+    locked: 'Description à venir',
+    cursorScroll: 'Défiler pour explorer', cursorDiscover: 'Cliquer pour découvrir le projet', cursorOpenInfo: 'Ouvrir les infos projet',
     description: 'Une sélection de projets de design, d’identité visuelle et de 3D par vince.works.',
   },
 };

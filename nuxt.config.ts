@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   pages: true,
   nitro: {
     prerender: {
-      routes: projects.flatMap(({ id }) => [`/projects/${id}`, `/fr/projects/${id}`]),
+      routes: projects.filter(project => !project.locked).flatMap(({ id }) => [`/projects/${id}`, `/fr/projects/${id}`]),
     },
   },
   hooks: {
@@ -36,9 +36,9 @@ export default defineNuxtConfig({
         { name: 'application-name', content: 'vince.works' },
         { name: 'apple-mobile-web-app-title', content: 'vince.works' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: 'https://vince.works/og-image.jpg' },
+        { property: 'og:image', content: 'https://vince.works/book/brand/social-card.jpg' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: 'https://vince.works/og-image.jpg' },
+        { name: 'twitter:image', content: 'https://vince.works/book/brand/social-card.jpg' },
       ],
     },
   },

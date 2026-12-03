@@ -4,6 +4,7 @@
       <template v-if="term">{{ before }}<button type="button" class="backdrop-word"
         :class="{ 'is-previewed': current === index }"
         :aria-pressed="tapMode ? pinned === index : undefined"
+        :data-cursor-label="cursorLabel" data-cursor-mark="◉" data-cursor-magnet
         @pointerenter="enter(index, $event)" @pointerleave="leave"
         @focus="focus(index, $event)" @blur="focused = null"
         @click="toggle(index, $event)" @keydown.esc.stop="clear">{{ term }}</button>{{ after }}</template>
@@ -20,6 +21,7 @@ const props = defineProps({
   highlights: { type: Array, required: true },
   active: { type: Boolean, required: true },
   tapMode: Boolean,
+  cursorLabel: String,
 });
 const emit = defineEmits(['preview']);
 const prose = ref(null);

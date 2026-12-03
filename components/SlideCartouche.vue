@@ -25,12 +25,12 @@ defineEmits(['step']);
 .slide-cartouche {
   z-index: 3;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-template-columns: var(--panel-control-width) minmax(0, 1fr) var(--panel-control-width);
   gap: 0;
   padding: 0;
   font-size: 1rem;
 }
-.slide-cartouche-center { border-inline: 1px solid rgb(0 0 0 / 12%); }
+.slide-cartouche-center { border-inline: 1px solid var(--panel-divider); }
 .slide-cartouche button {
   height: var(--panel-height);
   border: 0;
@@ -42,7 +42,7 @@ defineEmits(['step']);
   cursor: pointer;
 }
 .slide-cartouche button[aria-disabled="true"] { opacity: 0.32; cursor: default; }
-.slide-cartouche button:not([aria-disabled="true"]):hover { background: rgb(0 0 0 / 8%); }
+.slide-cartouche button:not([aria-disabled="true"]):hover { background: var(--panel-control-hover); }
 .slide-cartouche button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .slide-cartouche :deep(.slide-caption-text) {
   display: grid;
