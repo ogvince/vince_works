@@ -14,7 +14,6 @@ export const expertiseBackgrounds = {
 };
 
 export const mobileHomeBackgrounds = {
-  '/book/home/about/cultures-alternatives.jpg': '/book/home/about/cultures-alternatives-mobile.jpg',
   '/book/home/expertise/serigraphie.jpg': '/book/home/expertise/serigraphie-mobile.jpg',
   '/book/home/expertise/developpement-web.jpg': '/book/home/expertise/developpement-web-mobile.jpg',
   '/book/home/approach/proposition-creative.jpg': '/book/home/approach/proposition-creative-mobile.jpg',
@@ -71,7 +70,7 @@ export const home = {
       highlights: [
         { term: 'in motion', video: '/book/home/about/en-mouvement.mp4', mobileDefault: true },
         { term: 'early experiments', image: '/book/home/about/premiers-essais.jpg' },
-        { term: 'alternative cultures', image: '/book/home/about/cultures-alternatives.jpg' },
+        { term: 'alternative cultures', image: '/book/home/about/cultures.jpg' },
       ],
       paragraphs: [
         'I’m an art director and designer. I create visual identities and images that take shape in print, on the web or in motion.',
@@ -171,7 +170,7 @@ export const home = {
       highlights: [
         { term: 'en mouvement', video: '/book/home/about/en-mouvement.mp4', mobileDefault: true },
         { term: 'premiers essais', image: '/book/home/about/premiers-essais.jpg' },
-        { term: 'cultures alternatives', image: '/book/home/about/cultures-alternatives.jpg' },
+        { term: 'cultures alternatives', image: '/book/home/about/cultures.jpg' },
       ],
       paragraphs: [
         'Je suis directeur artistique et designer. Je crée des identités visuelles et des images qui prennent forme sur papier, sur le web ou en mouvement.',

@@ -143,6 +143,12 @@
 }
 .reading-column { max-width: calc(58ch + 2 * var(--text-panel-padding) + 2px); text-align: start; }
 .reading-column h2 { margin-inline: 0; }
+#approach-heading {
+  max-width: none;
+  font-size: clamp(0.625rem, 3.75vw, var(--type-base));
+  text-align: center;
+  white-space: nowrap;
+}
 .editorial .reading-column .prose { margin-inline: 0; }
 .prose :deep(p + p) { margin-top: 1rem; }
 .expertise-list, .collaborations {
