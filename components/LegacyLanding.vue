@@ -6,7 +6,7 @@
 </template>
 
 <script setup>
-defineProps({ locale: { type: String, default: 'en' } });
+defineProps({ locale: { type: String, default: 'fr' } });
 </script>
 
 <style scoped>

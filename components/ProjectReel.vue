@@ -14,8 +14,11 @@
           <source v-if="mobileMedia && slides[index].mobile" :src="slides[index].mobile" type="video/mp4">
           <source :src="slides[index].desktop" type="video/mp4" @error="onMediaError(index)">
         </video>
-        <img v-else :src="slides[index].src" alt="" decoding="async"
-          @load="showFrame(index)" @error="onMediaError(index)">
+        <picture v-else>
+          <source v-if="slides[index].mobile" :media="portraitQuery" :srcset="slides[index].mobile">
+          <img :src="slides[index].src" alt="" decoding="async"
+            @load="showFrame(index)" @error="onMediaError(index)">
+        </picture>
       </div>
     </TransitionGroup>
 
@@ -86,11 +89,10 @@ const props = defineProps({
 });
 const route = useRoute();
 const router = useRouter();
-const reelPath = router.currentRoute.value.path;
 const copy = computed(() => projectCopy[props.locale]);
 const previousLabel = computed(() => props.project ? copy.value.previous : copy.value.previousProject);
 const nextLabel = computed(() => props.project ? copy.value.next : copy.value.nextProject);
-const projectsPath = computed(() => props.locale === 'fr' ? '/fr/projects' : '/projects');
+const projectsPath = computed(() => localizedPath(props.locale, '/projects'));
 const slides = computed(() => props.project?.media ?? projects);
 const mobileMedia = ref(false);
 const videoSource = slide => (mobileMedia.value && slide.mobile) || slide.desktop;
@@ -221,7 +223,7 @@ function syncHash(hash) {
 }
 
 watch(router.currentRoute, (location) => {
-  if (location.path === reelPath) syncHash(location.hash);
+  if (localizedPath('fr', location.path) === localizedPath('fr', route.path)) syncHash(location.hash);
 });
 
 function mediaAt(index) {
@@ -276,7 +278,7 @@ function syncMobileMedia() {
 }
 
 onMounted(() => {
-  mobileViewport = window.matchMedia('(max-width: 700px), (pointer: coarse) and (orientation: portrait)');
+  mobileViewport = window.matchMedia(portraitQuery);
   mobileViewport.addEventListener('change', syncMobileMedia);
   syncMobileMedia();
   motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');

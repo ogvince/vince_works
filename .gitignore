@@ -128,3 +128,6 @@ dist
 .pnp.*
 public/.DS_Store
 .DS_Store
+
+# Local media masters and unused portfolio material (never served by Nuxt)
+/media-archive/

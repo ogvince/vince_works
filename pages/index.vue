@@ -19,7 +19,7 @@ definePageMeta({
   scrollToTop: false,
   middleware: (to) => {
     if (to.query.view === 'projects') {
-      return navigateTo(to.path.startsWith('/fr') ? '/fr/projects' : '/projects', { redirectCode: 301 });
+      return navigateTo(localizedPath(localeFromPath(to.path), '/projects'), { redirectCode: 301 });
     }
     if (to.query.view === 'about') {
       return navigateTo({ path: to.path, hash: '#about' }, { redirectCode: 301 });
@@ -28,7 +28,7 @@ definePageMeta({
 });
 
 const route = useRoute();
-const locale = computed(() => route.path.replace(/\/$/, '') === '/fr' ? 'fr' : 'en');
+const locale = computed(() => localeFromPath(route.path));
 const legacy = computed(() => route.query.view === 'legal');
 useHead(() => legacy.value ? {
   htmlAttrs: { lang: locale.value },

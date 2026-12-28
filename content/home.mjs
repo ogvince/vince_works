@@ -6,18 +6,21 @@ export const headline = 'Great design for great people';
 // IDs stay the same across languages so deep links survive a language change.
 export const expertiseIds = ['branding', 'graphic-design', 'web', 'motion', 'content'];
 export const expertiseBackgrounds = {
-  branding: '/book/home/expertise/identite-visuelle.jpg',
-  'graphic-design': '/book/home/expertise/serigraphie.jpg',
-  web: '/book/home/expertise/developpement-web.jpg',
-  motion: '/book/home/expertise/motion-design.jpg',
-  content: '/book/home/expertise/creation-contenu.jpg',
+  branding: '/book/home/expertise/identite-visuelle.webp',
+  'graphic-design': '/book/home/expertise/serigraphie.webp',
+  web: '/book/home/expertise/developpement-web.webp',
+  motion: '/book/home/expertise/motion-design.webp',
+  content: '/book/home/expertise/creation-contenu.webp',
 };
 
-export const mobileHomeBackgrounds = {
-  '/book/home/expertise/serigraphie.jpg': '/book/home/expertise/serigraphie-mobile.jpg',
-  '/book/home/expertise/developpement-web.jpg': '/book/home/expertise/developpement-web-mobile.jpg',
-  '/book/home/approach/proposition-creative.jpg': '/book/home/approach/proposition-creative-mobile.jpg',
-};
+// Portrait variants share the desktop basename and a -mobile suffix.
+export const mobileHomeBackgrounds = new Set([
+  ...Object.values(expertiseBackgrounds),
+  '/book/home/about/cultures.webp',
+  '/book/home/about/premiers-essais.webp',
+  '/book/home/about/en-mouvement.mp4',
+  '/book/home/approach/proposition-creative.webp',
+]);
 
 export const collaborationLogos = [
   { name: 'Stellantis', file: 'stellantis.svg' },
@@ -69,8 +72,8 @@ export const home = {
       label: 'About', title: 'From one form to another',
       highlights: [
         { term: 'in motion', video: '/book/home/about/en-mouvement.mp4', mobileDefault: true },
-        { term: 'early experiments', image: '/book/home/about/premiers-essais.jpg' },
-        { term: 'alternative cultures', image: '/book/home/about/cultures.jpg' },
+        { term: 'early experiments', image: '/book/home/about/premiers-essais.webp' },
+        { term: 'alternative cultures', image: '/book/home/about/cultures.webp' },
       ],
       paragraphs: [
         'I’m an art director and designer. I create visual identities and images that take shape in print, on the web or in motion.',
@@ -113,9 +116,9 @@ export const home = {
     approach: {
       label: 'Approach', title: 'Propose. Explore. Create.',
       highlights: [
-        { term: 'creative thinking', image: '/book/home/approach/proposition-creative.jpg' },
-        { term: 'visual worlds', image: '/book/home/expertise/serigraphie.jpg', mobileDefault: true },
-        { term: 'quality of execution', image: '/book/home/collaborations/projets-sur-mesure.jpg' },
+        { term: 'creative thinking', image: '/book/home/approach/proposition-creative.webp' },
+        { term: 'visual worlds', image: '/book/home/expertise/serigraphie.webp', mobileDefault: true },
+        { term: 'quality of execution', image: '/book/home/collaborations/projets-sur-mesure.webp' },
       ],
       paragraphs: [
         'Beyond execution, I place creative thinking and initiative at the heart of my work. Understanding context, questioning assumptions, exploring different directions and identifying possibilities that bring greater meaning to a project.',
@@ -169,8 +172,8 @@ export const home = {
       label: 'À propos', title: 'D’une forme à l’autre',
       highlights: [
         { term: 'en mouvement', video: '/book/home/about/en-mouvement.mp4', mobileDefault: true },
-        { term: 'premiers essais', image: '/book/home/about/premiers-essais.jpg' },
-        { term: 'cultures alternatives', image: '/book/home/about/cultures.jpg' },
+        { term: 'premiers essais', image: '/book/home/about/premiers-essais.webp' },
+        { term: 'cultures alternatives', image: '/book/home/about/cultures.webp' },
       ],
       paragraphs: [
         'Je suis directeur artistique et designer. Je crée des identités visuelles et des images qui prennent forme sur papier, sur le web ou en mouvement.',
@@ -213,9 +216,9 @@ export const home = {
     approach: {
       label: 'Approche', title: 'Proposer. Explorer. Concrétiser.',
       highlights: [
-        { term: 'proposition créative', image: '/book/home/approach/proposition-creative.jpg' },
-        { term: 'univers cohérents', image: '/book/home/expertise/serigraphie.jpg', mobileDefault: true },
-        { term: "qualité d'exécution", image: '/book/home/collaborations/projets-sur-mesure.jpg' },
+        { term: 'proposition créative', image: '/book/home/approach/proposition-creative.webp' },
+        { term: 'univers cohérents', image: '/book/home/expertise/serigraphie.webp', mobileDefault: true },
+        { term: "qualité d'exécution", image: '/book/home/collaborations/projets-sur-mesure.webp' },
       ],
       paragraphs: [
         "Au-delà de la réalisation, j'accorde une place essentielle à la réflexion et à la proposition créative. Comprendre un contexte, questionner les évidences, explorer différentes directions et identifier les possibilités qui donnent davantage de sens au projet.",

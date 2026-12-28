@@ -2,12 +2,11 @@
 
 ## Homepage
 
-- `/`: English homepage.
-- `/fr`: French homepage, using the same Nuxt page and components.
-- `/projects` and `/fr/projects`: full-screen project slides with the same dot navigation as the homepage and muted videos that play on arrival. Videos stay still when reduced motion is requested. The former `?view=projects` links redirect here.
-- `/projects/<slug>` and `/fr/projects/<slug>`: individual project galleries. The caption in the project reel opens the gallery, and gallery arrows, dots, wheel, swipe and keyboard navigate its media.
-- `/#about`: new About section. `/about` and `/?view=about` are compatibility redirects.
-- `/?view=legal`: legal notice. French Work and Legal links retain the `/fr` path.
+- `/` is French by default. `/en` is English. Old `/fr` links still resolve in French.
+- `/projects` and `/en/projects` show the full-screen portfolio. Append `/<slug>` for individual galleries.
+- `/#about` opens About. `/about` and `/?view=about` are compatibility redirects.
+- `/?view=legal` and `/en?view=legal` open the legal notice.
+- Publishable media live in `public/book/`. Keep masters and unused media in the local, ignored `media-archive/` directory and back them up separately.
 
 ```sh
 npm install

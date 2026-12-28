@@ -46,14 +46,14 @@
 }
 .reel-media.is-current { opacity: 1; }
 
-.reel-media :is(video, img) {
+.reel-media picture, .reel-media :is(video, img) {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .reel-media--contain :is(video, img) { object-fit: contain; }
-@media (max-width: 700px), (pointer: coarse) and (orientation: portrait) {
+@media (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse) {
   .reel-media--mobile-matte { background-color: var(--reel-mobile-matte); }
   .reel-media--mobile-matte :is(video, img) { object-fit: contain; }
 }

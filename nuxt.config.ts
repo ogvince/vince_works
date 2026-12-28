@@ -5,25 +5,28 @@ export default defineNuxtConfig({
   pages: true,
   nitro: {
     prerender: {
-      routes: projects.filter(project => !project.locked).flatMap(({ id }) => [`/projects/${id}`, `/fr/projects/${id}`]),
+      routes: ['', '/en', '/fr'].flatMap(prefix => [
+        // The home route also serves ?view=legal and must retain the request query.
+        prefix + '/projects',
+        ...projects.filter(project => !project.locked).map(({ id }) => `${prefix}/projects/${id}`),
+      ]),
     },
   },
   hooks: {
     'pages:extend'(pages) {
-      const homepage = pages.find(page => page.path === '/');
-      if (homepage) {
-        // Separate route records let the language switch keep the same section hash.
-        pages.push({ ...homepage, name: 'home-fr', path: '/fr' });
+      // Keep old French links working. Separate records preserve the hash on a language switch.
+      for (const page of [...pages]) {
+        if (!['/', '/projects', '/projects/:slug()'].includes(page.path)) continue;
+        for (const lang of ['en', 'fr']) {
+          const suffix = page.path === '/' ? '' : page.path;
+          pages.push({ ...page, name: `${page.name}-${lang}`, path: `/${lang}${suffix}` });
+        }
       }
-      const projects = pages.find(page => page.path === '/projects');
-      if (projects) pages.push({ ...projects, name: 'projects-fr', path: '/fr/projects' });
-      const project = pages.find(page => page.path === '/projects/:slug()');
-      if (project) pages.push({ ...project, name: 'project-fr', path: '/fr/projects/:slug()' });
     },
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
+      htmlAttrs: { lang: 'fr' },
       title: 'vince.works',
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       link: [

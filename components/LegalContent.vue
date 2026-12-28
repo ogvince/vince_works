@@ -42,14 +42,14 @@
       <p>{{ fr ? 'Direction artistique : vince.works. Les licences et crédits techniques figurent dans le code source du projet.' : 'Art direction: vince.works. Licences and technical credits are preserved in the project source.' }}</p>
     </section>
 
-    <NuxtLink class="back-home link-button" :to="fr ? '/fr' : '/'">
+    <NuxtLink class="back-home link-button" :to="localizedPath(locale)">
       {{ fr ? 'RETOUR À L’ACCUEIL' : 'BACK HOME' }} <span class="link-button-arrow" aria-hidden="true">↗</span>
     </NuxtLink>
   </ContentPanel>
 </template>
 
 <script setup>
-const props = defineProps({ locale: { type: String, default: 'en' } });
+const props = defineProps({ locale: { type: String, default: 'fr' } });
 const fr = computed(() => props.locale === 'fr');
 </script>
 

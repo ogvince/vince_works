@@ -11,9 +11,9 @@ import { siteUrl } from '~/content/home.mjs';
 
 definePageMeta({ key: 'vince-projects', pageTransition: false, scrollToTop: false });
 const route = useRoute();
-const locale = computed(() => route.path.startsWith('/fr/') ? 'fr' : 'en');
-const enUrl = siteUrl + '/projects';
-const frUrl = siteUrl + '/fr/projects';
+const locale = computed(() => localeFromPath(route.path));
+const enUrl = siteUrl + '/en/projects';
+const frUrl = siteUrl + '/projects';
 const title = computed(() => projectCopy[locale.value].heading + ' — vince.works');
 const description = computed(() => projectCopy[locale.value].description);
 const canonical = computed(() => locale.value === 'fr' ? frUrl : enUrl);
@@ -25,7 +25,7 @@ useHead(() => ({
     { rel: 'canonical', href: canonical.value },
     { rel: 'alternate', hreflang: 'en', href: enUrl },
     { rel: 'alternate', hreflang: 'fr', href: frUrl },
-    { rel: 'alternate', hreflang: 'x-default', href: enUrl },
+    { rel: 'alternate', hreflang: 'x-default', href: frUrl },
   ],
   meta: [
     { name: 'description', content: description.value },

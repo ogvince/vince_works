@@ -15,12 +15,12 @@ const route = useRoute();
 const project = projects.find(item => item.id === route.params.slug);
 if (!project || project.locked) throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true });
 
-const locale = computed(() => route.path.startsWith('/fr/') ? 'fr' : 'en');
+const locale = computed(() => localeFromPath(route.path));
 const path = '/projects/' + project.id;
 const title = project.title + ' — vince.works';
 
 useHead(() => {
-  const canonical = siteUrl + (locale.value === 'fr' ? '/fr' : '') + path;
+  const canonical = siteUrl + localizedPath(locale.value, path);
   const description = project.description[locale.value];
   const firstMedia = project.media[0];
   const image = siteUrl + (firstMedia.poster ?? firstMedia.src);
@@ -29,8 +29,8 @@ useHead(() => {
     htmlAttrs: { lang: locale.value },
     link: [
       { rel: 'canonical', href: canonical },
-      { rel: 'alternate', hreflang: 'en', href: siteUrl + path },
-      { rel: 'alternate', hreflang: 'fr', href: siteUrl + '/fr' + path },
+      { rel: 'alternate', hreflang: 'en', href: siteUrl + '/en' + path },
+      { rel: 'alternate', hreflang: 'fr', href: siteUrl + path },
       { rel: 'alternate', hreflang: 'x-default', href: siteUrl + path },
     ],
     meta: [

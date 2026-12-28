@@ -68,6 +68,7 @@
   overflow: hidden;
   pointer-events: none;
 }
+.section-backdrop picture { display: block; height: 100%; }
 .section-backdrop :is(img, video) {
   display: block;
   width: 100%;

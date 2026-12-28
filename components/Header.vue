@@ -45,13 +45,13 @@
     </Transition>
     <Transition name="header-fade">
       <div v-show="menuOpen" :inert="!menuOpen" class="overlay-menu overlay-menu--lower" @click="closeAll">
-        <NuxtLink :to="french ? '/fr/projects' : '/projects'">{{ french ? 'Projets' : 'Work' }}</NuxtLink>
+        <NuxtLink :to="localizedPath(locale, '/projects')">{{ french ? 'Projets' : 'Work' }}</NuxtLink>
       </div>
     </Transition>
     <Transition name="header-fade">
       <div v-show="menuOpen" :inert="!menuOpen" class="overlay-menu overlay-menu--languages" role="group" :aria-label="french ? 'Langue' : 'Language'">
         <NuxtLink v-for="language in languages" :key="language"
-          :to="{ path: languagePath(language), query: route.query, hash: route.hash }"
+          :to="{ path: localizedPath(language, route.path), query: route.query, hash: route.hash }"
           :lang="language" :hreflang="language" :aria-current="language === locale ? 'true' : undefined"
           @click="closeAll">
           {{ language.toUpperCase() }}
@@ -70,17 +70,12 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue';
 
-const props = defineProps({ locale: { type: String, default: 'en' } });
+const props = defineProps({ locale: { type: String, default: 'fr' } });
 const french = computed(() => props.locale === 'fr');
-const homePath = computed(() => french.value ? '/fr' : '/');
+const homePath = computed(() => localizedPath(props.locale));
 
 const route = useRoute();
 const languages = ['fr', 'en'];
-const languagePath = (language) => {
-  const prefix = language === 'fr' ? '/fr' : '';
-  const path = route.path.replace(/^\/fr(?=\/|$)/, '');
-  return /^\/projects(?:\/|$)/.test(path) ? prefix + path : prefix || '/';
-};
 const headerElement = ref(null);
 
 const menuOpen = ref(false);

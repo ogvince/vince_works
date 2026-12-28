@@ -27,8 +27,12 @@
           'backdrop-crossfade': active !== 3 || isMobile,
         }"
         aria-hidden="true">
-        <video v-if="previewVideo" :src="previewBackground" :poster="heroVideo ? heroImage : undefined"
+        <video v-if="previewVideo" :src="previewBackground" :poster="heroVideo ? mobileHeroPoster : undefined"
           autoplay muted loop playsinline @playing="markAboutPreviewReady" @error="onBackdropVideoError"></video>
+        <picture v-else-if="active === 0">
+          <source :media="portraitQuery" :srcset="mobileHeroPoster">
+          <img :src="heroImage" alt="" fetchpriority="high">
+        </picture>
         <img v-else :src="previewBackground" alt="" decoding="async" @load="markAboutPreviewReady">
       </div>
     </Transition>
@@ -55,7 +59,7 @@
                 <a class="link-button" href="#about" @click.prevent="select(1, true)">
                   {{ copy.about.label }} <span class="link-button-arrow" aria-hidden="true">↗</span>
                 </a>
-                <NuxtLink class="link-button" :to="locale === 'fr' ? '/fr/projects' : '/projects'">
+                <NuxtLink class="link-button" :to="localizedPath(locale, '/projects')">
                   {{ copy.hero.work }} <span class="link-button-arrow" aria-hidden="true">↗</span>
                 </NuxtLink>
               </div>
@@ -150,7 +154,7 @@ import { email, expertiseBackgrounds, expertiseIds, headline, home, mobileHomeBa
 
 const props = defineProps({ locale: { type: String, required: true } });
 const languages = ['fr', 'en'];
-const paths = { en: '/', fr: '/fr' };
+const paths = { fr: '/', en: '/en' };
 const copy = computed(() => home[props.locale]);
 const canonical = computed(() => siteUrl + paths[props.locale]);
 const year = useState('copyright-year', () => new Date().getUTCFullYear());
@@ -162,7 +166,7 @@ useHead(() => ({
   link: [
     { rel: 'canonical', href: canonical.value },
     ...languages.map(lang => ({ key: 'alternate-' + lang, rel: 'alternate', hreflang: lang, href: siteUrl + paths[lang] })),
-    { key: 'alternate-default', rel: 'alternate', hreflang: 'x-default', href: siteUrl + paths.en },
+    { key: 'alternate-default', rel: 'alternate', hreflang: 'x-default', href: siteUrl + paths.fr },
   ],
   meta: [
     { name: 'description', content: copy.value.meta.description },
@@ -218,9 +222,11 @@ const previewHighlight = computed(() => {
 });
 const allowVideo = ref(false);
 const heroVideoFailed = ref(false);
-const heroImage = '/book/home/intro/alienware.jpg';
+const heroImage = '/book/home/intro/alienware.webp';
+const portrait = ref(false);
+const mobileHeroPoster = '/book/home/intro/showreel-mobile.webp';
 const mobileHeroVideo = '/book/home/intro/showreel-mobile.mp4';
-const heroVideo = computed(() => active.value === 0 && isMobile.value && allowVideo.value && !heroVideoFailed.value);
+const heroVideo = computed(() => active.value === 0 && portrait.value && allowVideo.value && !heroVideoFailed.value);
 const previewSource = computed(() => {
   const section = sections[active.value];
   if (section === 'hero') {
@@ -234,13 +240,15 @@ const previewSource = computed(() => {
   }
   const collaboration = hoveredCollaboration.value ?? pinnedCollaboration.value ?? focusedCollaboration.value;
   if (section === 'collaborations' && collaboration !== null) {
-    return `/book/home/collaborations/${collaborationBackgrounds[collaboration]}.jpg`;
+    return `/book/home/collaborations/${collaborationBackgrounds[collaboration]}.webp`;
   }
   return null;
 });
 const previewBackground = computed(() => {
   const source = previewSource.value;
-  return isMobile.value && mobileHomeBackgrounds[source] ? mobileHomeBackgrounds[source] : source;
+  return portrait.value && mobileHomeBackgrounds.has(source)
+    ? source.replace(/\.(webp|mp4)$/, '-mobile.$1')
+    : source;
 });
 const previewVideo = computed(() => heroVideo.value || Boolean(previewHighlight.value?.video));
 const showPreviewVideo = computed(() => previewVideo.value && allowVideo.value);
@@ -264,6 +272,7 @@ let touchStart = null;
 let gestureUnlockAt = 0;
 let entranceMotion;
 let mobileViewport;
+let portraitViewport;
 
 function previewCollaboration(index, event) {
   if (!isMobile.value && event.pointerType !== 'touch') hoveredCollaboration.value = index;
@@ -305,6 +314,7 @@ function syncHash() {
 
 function syncViewport() {
   isMobile.value = mobileViewport.matches;
+  portrait.value = portraitViewport.matches;
   hoveredExpertise.value = null;
   hoveredCollaboration.value = null;
   focusedCollaboration.value = null;
@@ -397,6 +407,8 @@ function onKeyDown(event) {
 
 onMounted(async () => {
   mobileViewport = window.matchMedia('(max-width: 44rem), (max-width: 950px) and (max-height: 610px), (hover: none) and (pointer: coarse)');
+  portraitViewport = window.matchMedia(portraitQuery);
+  portraitViewport.addEventListener('change', syncViewport);
   mobileViewport.addEventListener('change', syncViewport);
   syncViewport();
   syncHash();
@@ -445,6 +457,7 @@ watch(active, (_index, previous) => {
 
 onBeforeUnmount(() => {
   entranceMotion?.revert();
+  portraitViewport?.removeEventListener('change', syncViewport);
   mobileViewport?.removeEventListener('change', syncViewport);
   clearTimeout(wheelTimer);
   window.removeEventListener('wheel', onWheel);

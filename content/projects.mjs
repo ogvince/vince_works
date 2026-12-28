@@ -11,11 +11,13 @@ const cphrCover = {
   type: 'video',
   desktop: `${cphr}/00-cover.mp4`,
   poster: `${cphr}/00-poster.jpg`,
+  mobileMatte: '#f3ff0c',
 };
 
 const fulgurancesCover = {
   type: 'image',
   src: `${fulgurances}/00-cover.jpg`,
+  mobile: `${fulgurances}/00-cover-mobile.webp`,
 };
 
 export const projects = [
@@ -24,7 +26,8 @@ export const projects = [
     title: 'RHADAMANTHE',
     titleFr: 'RHADAMANTHE®',
     type: 'image',
-    src: '/book/projects/rhadamanthe/00-cover.jpg',
+    src: '/book/projects/rhadamanthe/00-cover.webp',
+    mobile: '/book/projects/rhadamanthe/00-cover-mobile.webp',
     mobileMatte: '#131313',
     description: {
       en: 'Art direction in collaboration with Rose Lormelle',
@@ -45,11 +48,11 @@ export const projects = [
     },
     media: [
       { ...fulgurancesCover, id: 'image-01' },
-      { id: 'clip-01', type: 'video', desktop: `${fulgurances}/01.mp4` },
-      { id: 'image-02', type: 'image', src: `${fulgurances}/02.jpg`, mobileMatte: '#040809' },
-      { id: 'clip-03', type: 'video', desktop: `${fulgurances}/03.mp4` },
-      { id: 'image-04', type: 'image', src: `${fulgurances}/04.jpg`, mobileMatte: '#0d1215' },
-      { id: 'image-05', type: 'image', src: `${fulgurances}/05.jpg` },
+      { id: 'clip-01', type: 'video', desktop: `${fulgurances}/01.mp4`, mobileMatte: '#000' },
+      { id: 'image-02', type: 'image', src: `${fulgurances}/02.webp`, mobileMatte: '#040809' },
+      { id: 'clip-03', type: 'video', desktop: `${fulgurances}/03.mp4`, mobileMatte: '#000' },
+      { id: 'image-04', type: 'image', src: `${fulgurances}/04.webp`, mobileMatte: '#0d1215' },
+      { id: 'image-05', type: 'image', src: `${fulgurances}/05.webp`, mobile: `${fulgurances}/05-mobile.webp` },
     ],
   },
   {
@@ -63,9 +66,9 @@ export const projects = [
     },
     media: [
       { ...cphrCover, id: 'film' },
-      { id: 'clip-01', type: 'video', desktop: `${cphr}/01.mp4`, mobile: `${cphr}/01-mobile.mp4` },
-      { id: 'clip-02', type: 'video', desktop: `${cphr}/02.mp4` },
-      { id: 'clip-03', type: 'video', desktop: `${cphr}/03.mp4`, mobile: `${cphr}/03-mobile.mp4` },
+      { id: 'clip-01', type: 'video', desktop: `${cphr}/01.mp4`, mobile: `${cphr}/01-mobile.mp4`, mobileMatte: '#000' },
+      { id: 'clip-02', type: 'video', desktop: `${cphr}/02.mp4`, mobileMatte: '#f3ff0c' },
+      { id: 'clip-03', type: 'video', desktop: `${cphr}/03.mp4`, mobile: `${cphr}/03-mobile.mp4`, mobileMatte: '#000' },
     ],
   },
   {
@@ -77,7 +80,8 @@ export const projects = [
     title: 'La fille d’Ipanema',
     titleFr: 'La fille d’Ipanema®',
     type: 'image',
-    src: '/book/projects/la-fille-d-ipanema/00-cover.jpg',
+    src: '/book/projects/la-fille-d-ipanema/00-cover.webp',
+    mobile: '/book/projects/la-fille-d-ipanema/00-cover-mobile.webp',
     mobileMatte: '#dc2a5c',
     description: { en: 'Graphic design', fr: 'Design graphique et vitrophanie' },
     locked: true,
@@ -85,8 +89,12 @@ export const projects = [
   {
     ...lockedVideo('advena', 'Advena', 'Golden ratio logo design', 'Golden ratio logo', true),
     titleFr: 'Advena®',
+    mobileMatte: '#000',
   },
-  lockedVideo('2000-plus', '2000+®', 'Type & Logo Design', 'Typographie et création de logo', true),
+  {
+    ...lockedVideo('2000-plus', '2000+®', 'Type & Logo Design', 'Typographie et création de logo', true),
+    mobileMatte: '#c2c2c2',
+  },
   {
     ...lockedVideo('dzt', 'DZT', 'Various Type Beat Artworks', 'Créations visuelles pour type beats'),
     titleFr: 'DZT®',
@@ -96,10 +104,12 @@ export const projects = [
   {
     ...lockedVideo('shapes', 'Shapes', 'Digital shape exploration', 'Exploration de formes numériques', true),
     titleFr: 'Shapes®',
+    mobileMatte: '#fff',
   },
   {
     ...lockedVideo('wecg', 'WECG', 'Logo design', 'Branding à vendre', true),
     titleFr: 'WECG®',
+    mobileMatte: '#000',
   },
 ];
 
